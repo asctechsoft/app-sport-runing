@@ -1,0 +1,126 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "allow": [
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git show*)",
+      "Bash(git branch --show-current)",
+      "Bash(git check-ignore*)",
+      "Bash(git ls-files*)",
+      "Bash(dart format *)",
+      "Bash(dart --version)",
+      "Bash(flutter analyze*)",
+      "Bash(flutter test*)",
+      "Bash(flutter --version*)",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/check-docs.ps1*)",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/quality-gate.ps1*)",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/find-context.ps1*)",
+      "Bash(powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File scripts/test-harness.ps1*)",
+      "Bash(powershell -NoProfile -File scripts/find-context.ps1*)",
+      "Edit(/docs/**)",
+      "Edit(/lib/**)",
+      "Edit(/test/**)",
+      "Edit(/integration_test/**)",
+      "Edit(/.harness/reviews/**)"
+    ],
+    "ask": [
+      "Bash(git commit*)",
+      "Bash(flutter create*)",
+      "Bash(flutter pub *)",
+      "Bash(dart pub *)",
+      "Bash(flutter build*)",
+      "Bash(git rebase*)",
+      "Bash(git cherry-pick*)",
+      "Bash(git tag*)",
+      "Edit(/.gitignore)"
+    ],
+    "deny": [
+      "Bash(git push*)",
+      "Bash(git merge)",
+      "Bash(git merge *)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean*)",
+      "Bash(git branch -D*)",
+      "Bash(git add -f*)",
+      "Bash(git add --force*)",
+      "Bash(git commit --no-verify*)",
+      "Bash(rm -rf *)",
+      "Bash(rm -r *)",
+      "Bash(Remove-Item -Recurse*)",
+      "Bash(rd /s*)",
+      "Bash(rmdir /s*)",
+      "Bash(del /s*)",
+      "Bash(firebase deploy*)",
+      "Bash(firebase projects*)",
+      "Bash(firebase use*)",
+      "Bash(firebase login*)",
+      "Bash(firebase init*)",
+      "Bash(gcloud *)",
+      "Bash(gsutil *)",
+      "Read(**/google-services.json)",
+      "Read(**/GoogleService-Info.plist)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Read(**/*.jks)",
+      "Read(**/*.keystore)",
+      "Read(**/*.p12)",
+      "Read(**/*.pem)",
+      "Read(**/key.properties)",
+      "Read(**/firebase-adminsdk*.json)",
+      "Read(**/service-account*.json)",
+      "Edit(/docs/design/**/*.png)",
+      "Edit(/docs/design/**/*.mp4)",
+      "Edit(/.claude/settings*.json)",
+      "Edit(/.claude/hooks/**)",
+      "Edit(/scripts/hooks/**)",
+      "Edit(/scripts/tests/**)",
+      "Edit(/scripts/quality-gate.ps1)",
+      "Edit(/scripts/check-docs.ps1)",
+      "Edit(/scripts/build-app.ps1)",
+      "Edit(/scripts/test-harness.ps1)",
+      "Edit(/scripts/find-context.ps1)",
+      "Edit(/scripts/lib-control.ps1)",
+      "Edit(/scripts/update-control-baseline.ps1)",
+      "Edit(/.harness/control-baseline.json)",
+      "Edit(/.harness/approvals/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File \"${CLAUDE_PROJECT_DIR}/scripts/hooks/pretool-bash-guard.ps1\"",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Edit|Write|MultiEdit|NotebookEdit|Glob|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File \"${CLAUDE_PROJECT_DIR}/scripts/hooks/pretool-file-guard.ps1\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File \"${CLAUDE_PROJECT_DIR}/scripts/hooks/posttool-evidence.ps1\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

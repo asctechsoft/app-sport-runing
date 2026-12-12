@@ -1,0 +1,21 @@
+{
+    "note":  "Approved baseline of Harness control files. Changed only by the Product Owner via scripts/update-control-baseline.ps1.",
+    "approved_by":  "\u003ctên bạn\u003e",
+    "reason":  "P2+P3 applied; Batch 0 start",
+    "approved_at":  "2026-12-12T03:15:08.9125662Z",
+    "algorithm":  "SHA-256 over file content with CR removed",
+    "files":  {
+                  ".claude/settings.json":  "2fd79b9b05f1bb4f8b2f3deb22a7e5236772464bd3d35566803b1750674abe18",
+                  "scripts/quality-gate.ps1":  "f815264b09762185a1109239c016dcfe642c644bec48d126536c85dd46befad4",
+                  "scripts/check-docs.ps1":  "0f2e922a3e3fde07a1e02396abfee2a8e76dbb362c6ec4d576db1bff1c437e22",
+                  "scripts/build-app.ps1":  "821889f794aa8784511a323a93d2fb192fec5b592ed41b3867d9897e97d08332",
+                  "scripts/test-harness.ps1":  "b2fd4ee3ef01df0741c6ab13a26f33a038c15fe788db64e7552953bed594eaac",
+                  "scripts/find-context.ps1":  "398031e45a4b4ec36430c38a8b5750b3f67ca7053e9b421e6c4386376fbbc5fc",
+                  "scripts/lib-control.ps1":  "a136a9c1e0df86ecccd022e1c437cbda34208be293733d0f70d965cadf4b8ca8",
+                  "scripts/update-control-baseline.ps1":  "13bf0d9f6e06f7dab3a3a412bf776cbddb001805a63f6069f6b0b7a7d7c7543a",
+                  "scripts/tests/hook-cases.json":  "83d24cb011d1bf5cd189abc66644416902e055fdde055faa85d948431d6b9529",
+                  "scripts/hooks/posttool-evidence.ps1":  "903f4d17bf6de0ff95705c5aaebd341f58cb73481fe0205b4bd219a6b7829b95",
+                  "scripts/hooks/pretool-bash-guard.ps1":  "a3b40f7b76b728bfae9e4d3f5ccce6e184e52096581b0df8750d25e8534521bb",
+                  "scripts/hooks/pretool-file-guard.ps1":  "74588f4ea81de02fa6b1539aaa3aeed1dc606136845d494dd4bf52179b99b288"
+              }
+}

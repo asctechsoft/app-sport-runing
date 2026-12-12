@@ -2,7 +2,7 @@
 
 | Mục | Giá trị |
 |---|---|
-| Phiên bản | **V1.1** (kế thừa V1.0, V0.3) |
+| Phiên bản | **V1.1** (kế thừa V1.0, V0.3); **phụ lục V1.2 ở mục 8** (nội dung V1.1 giữ nguyên) |
 | Đối tượng đánh giá | `business-context.md` V1.1, `open-questions.md` V1.1, `docs/design/` (39 tệp) |
 | Người đánh giá | AI (Senior BA) – **đề xuất**; Product Owner phê duyệt kết quả cuối |
 | Bộ tiêu chí | **13 tiêu chí của V0.3, giữ nguyên tên và thứ tự; không thêm, bớt hay đổi nghĩa để đạt PASS** |
@@ -188,3 +188,51 @@ Spec Ads (L-5); tiêu chí Release Quality Gate (L-3); ngưỡng North Star (L-2
 **PASS WITH CONDITIONS.** Đề xuất đóng Business Context V1.1 và bàn giao theo mục 6.
 
 **Product Owner đã phê duyệt Quality Gate (mục 0). Business Context hoàn thành, baseline V1.1.** Chưa chuyển sang Requirement Engineering.
+
+---
+
+## 8. Phụ lục V1.2 – Đồng bộ baseline sau Human Review PRD
+
+> Mục 0–7 là lịch sử V1.1 (commit `8dc7f88`), **không sửa**. Mục này chỉ ghi tác động của việc đồng bộ baseline lên V1.2.
+
+### 8.1 Phạm vi thay đổi
+`business-context.md` và `open-questions.md` lên V1.2 để phản ánh quyết định Human R5, R6 (chi tiết: `business-context.md` mục 14). Cả 7 đề xuất BCP trong PRD V0.2 đều nằm trong quyết định đã xác nhận và được áp dụng; không BCP nào bị loại vì vượt quyết định.
+
+### 8.2 Đánh giá lại 13 tiêu chí (cùng bộ tiêu chí)
+| # | V1.1 | V1.2 | Ghi chú |
+|---|---|---|---|
+| 1 | ✅ | ✅ | Mục 1 `business-context.md` thêm năng lực #18–#22 kèm nguồn [R5][R6] |
+| 2 | ✅ | ✅ | Không đổi |
+| 3 | ⚠️ | ⚠️ | H-1…H-7 vẫn **chưa kiểm chứng** |
+| 4 | ✅ | ✅ | |
+| 5 | ✅ | ✅ | In/Out/Future cập nhật; Home tối thiểu chuyển [AI] → Decided; chia sẻ ngoài vào Future Roadmap (L-8) |
+| 5a | ✅ | ✅ | |
+| 6 | ⚠️ | ⚠️ | Vẫn chưa chỉ định người phụ trách pháp lý, vận hành cộng đồng |
+| 7 | ⚠️ | ⚠️ | Thêm yêu cầu đo lường xuyên suốt nhưng định nghĩa chỉ số (RE-2) và ngưỡng (L-2) vẫn chưa có |
+| 8 | ✅ | ✅ | Thêm C-12, R-12; không bỏ giả thuyết/rủi ro nào |
+| 9 | ✅ | ✅ | Đã đối chiếu với PRD; C-1, C-9 ghi chú trạng thái lịch sử |
+| 10 | ✅ | ✅ | OQ-25…OQ-30; RE-1…RE-21; L-1…L-8 |
+| 11 | ✅ | ✅ | Không công nghệ/CSDL/API/code |
+| 12 | ✅ | ✅ | Mục 13 thêm R5, R6; mục 14 ghi từng thay đổi và nguồn |
+
+**Kết quả: không đổi – 10 ✅ · 3 ⚠️ · 0 ❌ – PASS WITH CONDITIONS.** Không có vấn đề chặn.
+
+### 8.3 Điều kiện chuyển tiếp sau V1.2
+| Điều kiện (mục 5) | Trạng thái |
+|---|---|
+| RE-9 ngay từ đầu RE và Architecture | **Còn**; mở rộng theo PRD-11 |
+| RE-16 duyệt Home tối thiểu | **Đã duyệt [R5]**; còn thiết kế màn (UI/UX) |
+| L-4 chỉ định người phụ trách pháp lý; xác minh trước phát hành | **Còn**; thêm Privacy Policy, ToS |
+| PND-1 lịch kiểm chứng giả thuyết | **Còn** |
+| L-5, L-3, L-6 | **Còn** |
+
+### 8.4 Lưu ý về phê duyệt
+Phê duyệt Quality Gate ngày 2026-12-11 áp dụng cho **V1.1**. V1.2 chỉ ghi nhận quyết định Human, không làm đổi kết quả; **chưa có xác nhận Quality Gate riêng cho V1.2** và tài liệu này không ghi như đã có.
+
+## 9. Phụ lục V1.3 – đồng bộ quyết định R7, R8
+
+> Mục 0–8 giữ nguyên làm lịch sử, gồm Human Approval ngày 2026-12-11 cho V1.1. Phụ lục này không ghi nhận Human Approval mới cho V1.2 hoặc V1.3.
+
+- Business Context hiện hành: **V1.3** (đồng bộ R7, mục 15 của `business-context.md`). Quyết định R8 (ba loại thời gian, hủy sau xác nhận, hoạt động quá ngắn, onboarding, lọc lịch sử, thông tin cá nhân không cần đăng nhập) ghi tại FR V0.3 và `requirement-quality-gate.md` mục 8, không làm đổi phạm vi, mô hình kinh doanh, 9 ngôn ngữ hay roadmap.
+- 13 tiêu chí: kết quả **không đổi** (10 ✅ / 3 ⚠️ / 0 ❌, PASS WITH CONDITIONS). H-1…H-7 vẫn là giả định chưa kiểm chứng.
+- Product Owner đã chấp nhận Business Context V1.2 và PRD V1.0 (PASS WITH CONDITIONS) ở bước R7; chấp nhận định hướng Requirement Package ở R8. Phạm vi chấp nhận: có điều kiện, theo `requirement-quality-gate.md` mục 8.1.

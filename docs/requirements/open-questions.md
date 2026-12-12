@@ -2,8 +2,8 @@
 
 | Mục | Giá trị |
 |---|---|
-| Phiên bản | **V1.1** (kế thừa v0.1 → v0.3 → V1.0) |
-| Liên quan | `business-context.md` V1.1, `business-context-gate.md` V1.1 |
+| Phiên bản | **V1.4** (đồng bộ R9 ở mục cuối; V1.3 R7; kế thừa V1.2 → V1.1 `8dc7f88` → V1.0 → v0.3 → v0.1; V1.1 giữ ở Git, không viết lại) |
+| Liên quan | `business-context.md` V1.3, `business-context-gate.md` V1.1 + phụ lục V1.2, `PRD.md` |
 | Quy tắc | AI chỉ đề xuất. Không đánh dấu giải quyết những gì chưa xác minh. Lịch sử quyết định được giữ theo từng câu. Không mở thêm câu hỏi Business Context nếu vấn đề giải quyết được tại Requirement Engineering. |
 
 ## Trạng thái
@@ -15,7 +15,7 @@
 | **Deferred to Later** | Hoãn sang giai đoạn/roadmap sau. |
 | **Pending** | Chờ Human quyết định. |
 
-## Tổng hợp V1.1
+## Tổng hợp V1.2
 
 | ID | Chủ đề | Decided | Approved Assumption | Deferred to RE | Deferred to Later | Pending |
 |---|---|---|---|---|---|---|
@@ -43,8 +43,14 @@
 | OQ-22 | Phạm vi: ngôn ngữ, cân nặng, giao diện | **✔ (R4)** | | RE-12, RE-13, RE-14 | L-7 | |
 | OQ-23 | Splash Screen | **✔ (R4)** | | RE-15 | | |
 | OQ-24 | Tên và nhận diện | **✔ (R4)** | | | L-6 | |
+| OQ-25 | Bổ sung từ Human Review PRD (HR-1…HR-10) | **✔ (R5)** | | RE-16 (thiết kế), RE-19, RE-20, RE-21 | | |
+| OQ-26 | Cài đặt và Hồ sơ theo giai đoạn (PRD-04) | **✔ (R6)** | | | | |
+| OQ-27 | Mục tiêu buổi luyện tập (PRD-07) | **✔ (R6)** | | RE-18 | | |
+| OQ-28 | Phạm vi cộng đồng (PRD-08) | **✔ (R6)** | | RE-8 | L-8 | |
+| OQ-29 | Góp ý và hỗ trợ (PRD-09) | **✔ (R6)** | | | | |
+| OQ-30 | Trợ giúp, điều khoản, chính sách (PRD-11) | **✔ (R6)** | | RE-9 | L-4 | |
 
-**Còn Pending:** chỉ PND-1 (lịch kiểm chứng giả thuyết, không chặn). Không còn câu hỏi Business Context nào chặn Requirement Engineering.
+**V1.2:** OQ-25…OQ-30 ghi nhận quyết định Human sau khi đóng baseline V1.1; không câu hỏi nào bị đóng bằng giả định. **Còn Pending:** chỉ PND-1 (lịch kiểm chứng giả thuyết, không chặn). Không còn câu hỏi Business Context nào chặn Requirement Engineering.
 
 ---
 
@@ -192,3 +198,68 @@
   - `img_logo.png` là tài nguyên nhận diện tạm thời.
   - **Không đổi tên thư mục hoặc repository.**
 - **Deferred to Later:** chốt tên thương mại (L-6). Các màn còn mang chữ "STRIDE": U-20.
+
+## OQ-25 – Bổ sung từ Human Review PRD V0.1 (HR-1…HR-10)
+- **Nguồn:** Human Review ngày 2026-12-11, xác nhận lại ở vòng R6.
+- **Human Decision R5 – Decided:**
+  - Home tối thiểu, Cài đặt rút gọn, thông tin cá nhân ở GĐ1; bản build Core Tracking có luồng trọn vẹn bắt đầu → ghi nhận → kết thúc → xem lại. Không bắt buộc đăng nhập để ghi nhận.
+  - Phân tích nâng cao và xuất GPX ở GĐ5; yêu cầu dữ liệu nhận diện từ giai đoạn đầu để không mất/đổi dữ liệu khi nâng cấp.
+  - Build nội bộ GĐ1–4 mở tính năng đã triển khai, chưa Ads/IAP; GĐ5 áp quyền lợi Free/Premium chính thức.
+  - Hoạt động mặc định riêng tư từ GĐ1; chia sẻ công khai ở GĐ4.
+  - Giữ 3 video onboarding làm tài nguyên thiết kế (nội dung, nút, điều hướng, thời điểm xin quyền ở RE và UI/UX).
+  - Màn chi tiết hoạt động: xem tuyến đường, chỉ số, sửa tên/ghi chú, xóa.
+  - Đo lường chỉ số xuyên suốt; thu thập tối thiểu; không đặt KPI khi chưa có căn cứ; chưa chọn công nghệ Analytics.
+- **Còn lại:** Deferred to RE: thiết kế màn (RE-16, U-18, U-19, U-21), ảnh hưởng của xóa/sửa (RE-19), thông tin cá nhân (RE-20), dữ liệu liên tục và đo lường (RE-21), RE-15, RE-9.
+
+## OQ-26 – Cài đặt và Hồ sơ theo giai đoạn (PRD-04)
+- **Đề xuất AI (PRD V0.2):** phương án B, tách Cài đặt và Hồ sơ.
+- **Human Decision R6 – Decided:** chấp nhận tách. GĐ1: Cài đặt cơ bản, ngôn ngữ, đơn vị, giao diện, quyền truy cập, thông tin cá nhân. GĐ3: tài khoản, hồ sơ, đăng nhập, sao lưu, đồng bộ. GĐ4: hồ sơ cộng đồng, theo dõi, tương tác xã hội. GĐ5: Premium, quản lý gói. **Không hiển thị chức năng chưa triển khai** trong build giai đoạn trước.
+- **Còn lại:** thiết kế (U-22) → UI/UX.
+
+## OQ-27 – Mục tiêu buổi luyện tập (PRD-07)
+- **Human Decision R6 – Decided:** GĐ1 hỗ trợ luyện tập tự do cho chạy bộ, đi bộ, đạp xe; hỗ trợ Trong nhà theo phạm vi đã chốt; mục tiêu quãng đường, thời gian, calo và mục tiêu nâng cao làm rõ ở FR GĐ2; phân biệt mục tiêu của một buổi với mục tiêu ngày/tuần/tháng.
+- **Deferred to RE:** RE-18.
+
+## OQ-28 – Phạm vi cộng đồng (PRD-08)
+- **Human Decision R6 – Decided:** feed; chia sẻ hoạt động đã hoàn thành; tìm kiếm người dùng theo tên; theo dõi/bỏ theo dõi; thích, bình luận; hồ sơ công khai tối thiểu; quản lý bài đăng của mình; báo cáo; chặn; kiểm duyệt và quản trị; kiểm soát quyền riêng tư và hiển thị tuyến đường. Hoạt động mặc định riêng tư; người dùng chủ động chia sẻ. **Ưu tiên chia sẻ trong ứng dụng; chia sẻ ra mạng xã hội/ứng dụng ngoài vào Future Roadmap (L-8).**
+- **Deferred to RE:** RE-8 (quản trị), thiết kế báo cáo/chặn (U-10).
+
+## OQ-29 – Góp ý và hỗ trợ (PRD-09)
+- **Human Decision R6 – Decided:** build nội bộ dùng kênh góp ý ngoài ứng dụng; M21 hoàn thiện ở GĐ6. Roadmap không đổi.
+
+## OQ-30 – Trợ giúp, điều khoản, chính sách (PRD-11)
+- **Human Decision R6 – Decided:** thuộc phạm vi sản phẩm; yêu cầu quyền riêng tư và dữ liệu xác định từ GĐ1; cập nhật khi triển khai tài khoản, đồng bộ, cộng đồng, thanh toán; hoàn thiện Privacy Policy, Terms of Service và xác minh nghĩa vụ pháp lý trước phát hành; **không tuyên bố tuân thủ khi chưa xác minh**.
+- **Còn lại:** RE-9; L-4 (chưa có người phụ trách pháp lý); thiết kế màn (U-23).
+
+## Đồng bộ V1.3 – quyết định R7
+
+Chỉ ghi quyết định Human R7; không đóng câu hỏi nào bằng giả định. Câu hỏi cấp yêu cầu chi tiết được theo dõi tại `functional-requirements.md` mục 5 (OD-01…OD-20) và bảng tổng hợp tại `requirement-quality-gate.md` mục 5.
+
+| Chủ đề | Kết quả R7 | Còn mở |
+|---|---|---|
+| Trong nhà (OD-05) | Không GPS; cảm biến nếu phù hợp, nếu không chỉ thời gian; không dữ liệu giả | Loại cảm biến, độ tin cậy |
+| Mất GPS (OD-02) | Giữ thời gian, đánh dấu đoạn thiếu, không nội suy | — |
+| Khôi phục (OD-04) | Tiếp tục/Lưu/Bỏ trong giới hạn hệ điều hành | Giới hạn nền (OD-12, Architecture) |
+| Auto Pause (OD-03) | Mặc định tắt | Ngưỡng |
+| Thiếu thông tin cá nhân (OD-06) | '--' và nhắc bổ sung | Trường dữ liệu, công thức |
+| Xóa hoạt động (OD-07) | Xác nhận; cập nhật thống kê, mục tiêu, Streak, bài đăng | Vĩnh viễn hay khôi phục |
+| Pace/tốc độ (OD-16) | Chạy/đi bộ pace; đạp xe tốc độ | — |
+| Ngôn ngữ (OD-09, D-2) | English dự phòng; pt-BR; zh-Hans | Văn bản video |
+| Giao diện (OD-17) | Theo hệ thống | — |
+| Cân nặng (OD-19) | Một nguồn thống nhất | — |
+| Hồ sơ công khai (OD-20) | Chỉ dữ liệu cần thiết | Trường cụ thể |
+| Quyền (OD-11) | Theo ngữ cảnh | — |
+| Analytics (OD-15) | Tối thiểu; không GPS thô/sức khỏe | Danh mục sự kiện, đồng ý, thời gian lưu |
+
+## Đồng bộ V1.4 – quyết định R9
+
+| Chủ đề | Kết quả R9 | Còn mở |
+|---|---|---|
+| Hoạt động quá ngắn (OD-01) | Dưới 60 giây hoặc Ngoài trời đo được dưới 100 m: cảnh báo, vẫn cho lưu; không áp ngưỡng quãng đường cho Trong nhà/thiếu GPS; ngưỡng ban đầu, đánh giá lại khi kiểm thử | Hiệu chỉnh khi kiểm thử |
+| Onboarding (OD-10) | 3 video hiện có + lớp văn bản đa ngôn ngữ + chỉ báo trang + Tiếp tục/Bỏ qua/Bắt đầu | Nội dung video chưa xác nhận |
+| Thông tin cá nhân (RE-20) | Chỉ trường cần thiết; cho bỏ qua, bổ sung sau | Khoảng giá trị hợp lệ có căn cứ |
+| Auto Pause (OD-03) | Mặc định tắt | Ngưỡng qua kiểm thử |
+| Xóa hoạt động (OD-07) | Xác nhận; cập nhật thống kê và dữ liệu liên quan; không thùng rác ở bản đầu | Xóa đồng bộ, bản sao, bài đăng |
+| Công nghệ | Flutter, Android first, Firebase Auth, Cloud Firestore, offline-first (ghi ở `docs/decisions/technology-constraints.md`) | Dịch vụ Firebase khác: đề xuất ở kiến trúc |
+
+Không có câu hỏi Business Context nào được đóng bằng giả định.

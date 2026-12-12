@@ -1,0 +1,112 @@
+# ============================================================
+# Sport Running - .gitignore (Flutter, Android first, Firebase)
+# Policy: client Firebase config and every secret stay out of Git.
+# Hiding Firebase client config is NOT a database security control;
+# Security Rules + App Check + Auth protect data. Service account keys,
+# signing keys and .env files are real secrets.
+# ============================================================
+
+# --- Firebase client configuration (project policy: not in Git) ---
+google-services.json
+**/google-services.json
+GoogleService-Info.plist
+**/GoogleService-Info.plist
+lib/firebase_options.dart
+!google-services.json.example
+!**/google-services.json.example
+!GoogleService-Info.plist.example
+
+# --- Service accounts, private keys, signing (REAL secrets) ---
+firebase-adminsdk*.json
+*-firebase-adminsdk-*.json
+service-account*.json
+serviceAccount*.json
+*service_account*.json
+*.pem
+*.p12
+*.pfx
+*.key
+*.jks
+*.keystore
+key.properties
+**/key.properties
+play-store-credentials*.json
+.firebaserc.local
+
+# --- Environment and local secrets ---
+.env
+.env.*
+!.env.example
+*.secret
+*.secrets
+secrets/
+local.properties
+**/local.properties
+
+# --- Logs (may contain personal data) ---
+*.log
+logs/
+npm-debug.log*
+.harness/logs/
+.harness/evidence/
+
+# --- Claude Code local state ---
+.claude/settings.local.json
+.claude/*.local.*
+
+# --- Build artifacts and caches ---
+build/
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+.flutter-plugins
+.flutter-plugins-dependencies
+.flutter-versions
+.fvm/flutter_sdk
+coverage/
+*.apk
+*.aab
+*.ipa
+*.symbols
+*.map.json
+.gradle/
+**/android/.gradle/
+**/android/app/debug/
+**/android/app/profile/
+**/android/app/release/
+**/android/captures/
+**/android/gradle-wrapper.jar
+**/ios/Pods/
+**/ios/.symlinks/
+**/ios/Flutter/ephemeral/
+**/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/flutter_export_environment.sh
+**/ios/Flutter/.last_build_id
+DerivedData/
+.cxx/
+.externalNativeBuild/
+node_modules/
+functions/lib/
+functions/node_modules/
+.firebase/
+firebase-debug.log*
+firestore-debug.log
+ui-debug.log
+
+# --- IDE / OS ---
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/*
+!.vscode/settings.json.example
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# --- Intentionally NOT ignored ---
+# pubspec.lock (application: commit it), docs/, source (lib/, test/, android/, scripts/),
+# design assets under docs/design/ (see docs/specs/spec-index.md section 9 for Git LFS option)
