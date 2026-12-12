@@ -5,7 +5,7 @@
 | Phiên bản | **V0.1** (2026-12-11) – **Proposed**, do AI lập; **chưa được PO duyệt** |
 | Nguồn | `docs/specs/` (spec-index, frozen-rules, implementation-readiness, core-tracking/01–15), `docs/architecture/`, `docs/decisions/` (ADR-001…018) |
 | Phạm vi | Giai đoạn 1 Core Tracking, Android First. Không gồm Firebase (GĐ3), cộng đồng, Premium |
-| Trạng thái | Dừng trước khi bắt đầu Batch 0. Chưa `flutter create`, chưa có mã sản phẩm, chưa cài package |
+| Trạng thái | Đang triển khai. Xem mục "Tiến độ" cuối tài liệu (cập nhật 2026-12-12). Không có Human Approval nào được ghi nhận cho Gate cuối |
 | Ý nghĩa của "Ready" | Đánh giá của AI theo `implementation-readiness.md`. **Không** phải Human Approval. Task cần PO duyệt được ghi ở trường *Human Approval* |
 
 Quy ước ID: `B<batch>-T<số>`. Module theo `docs/specs/core-tracking/` (M01 Splash & Onboarding … M15 Privacy; số thứ tự file `01–15`). "FR/BR/AC/NFR" chỉ liệt kê ID, nội dung ở tài liệu nguồn. Trạng thái FR/BR lấy từ spec module; ID **Pending/Proposed** không được coi là quy tắc.
@@ -645,6 +645,31 @@ Quyết định cần PO **không** được AI tự phê duyệt: Firestore Reg
 2. Trong khi làm: giữ trong *Scope*; không thêm package ngoài danh sách đã duyệt; mọi khoảng trống chưa chốt ghi lại, không đoán.
 3. Sau khi làm: `dart format`, `flutter analyze`, test; chạy `quality-gate.ps1 -Task <loại>`; báo cáo theo AGENTS.md mục 13 (exit code thực tế, điều chưa chạy).
 4. Gate cuối và duyệt do PO; bản ghi duyệt `.harness/approvals/<TaskId>.json` do PO tạo.
+
+---
+## Tiến độ (cập nhật 2026-12-12)
+
+Trạng thái do agent báo, chưa phải duyệt của PO. Kiểm chứng thiết bị thật: **chưa có**.
+
+| Task | Trạng thái | Ghi chú |
+|---|---|---|
+| B0-T01…T08 | Completed | Đã commit `babcb70`; Gate B0-B2 PASS (INTEGRATION, APPROVAL NOT RUN) |
+| B1-T01 | Partial | Giao thức + dự án spike `spikes/gps_spike` + APK debug đã build; chưa chạy trên thiết bị |
+| B1-T02, T03, T04 | Not Started (NOT RUN) | Cần thiết bị thật và quyết định D1–D6; không có kết luận PASS |
+| B1-T05 | Not Started | Không bắt buộc |
+| B2-T01 | Completed | Logo thật |
+| B2-T02 | Partial | Trình phát 3 video + dự phòng đã làm; chờ PO chép 3 tệp video vào `assets/videos/` |
+| B2-T03, T05 | Completed | |
+| B2-T04 | Partial | Quyền vị trí khi dùng ứng dụng; thông báo chưa xin; quyền nền chờ Spike |
+| B2-T06, T07 | Blocked | Chờ quyết định PO (RE-20, mô hình đồng ý) |
+| B3-T01, T02, T03, T05 | Completed | Không calo; chưa có `session_log` (chờ S-06) |
+| B3-T04 | Partial | Có màn chọn loại + quyền; chưa có đếm ngược |
+| B3-T06 | Partial | Trừu tượng + bản đồ lược đồ ngoại tuyến; Google Maps chờ PO |
+| B3-T09, T10, T12 | Blocked | Chờ S-01/S-02/S-06 PASS thật |
+| B3-T11, T13, T14 | Not Started | Calo/Indoor/Auto Pause chờ quyết định hoặc spike |
+| B4-T01…T04 | Completed | Lưu, danh sách, chi tiết, sửa/xóa |
+| B4-T05 | Partial | Tổng quan trong đầu trang Lịch sử |
+| B5 | Not Started | Chưa có `integration_test` |
 
 ---
 *Hết Task Plan V0.1. Không có Human Approval nào được ghi nhận.*

@@ -13,6 +13,7 @@ analyzer:
   exclude:
     - build/**
     - android/**
+    - spikes/**
     - '**/*.g.dart'
     - lib/l10n/app_localizations*.dart
 

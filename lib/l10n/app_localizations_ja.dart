@@ -161,4 +161,197 @@ class AppLocalizationsJa extends AppLocalizations {
 
     return '$dateString';
   }
+
+  @override
+  String get runTitle => 'アクティビティを開始';
+
+  @override
+  String get typeRun => 'ランニング';
+
+  @override
+  String get typeWalk => 'ウォーキング';
+
+  @override
+  String get typeCycle => 'サイクリング';
+
+  @override
+  String get envOutdoor => '屋外';
+
+  @override
+  String get envIndoor => '屋内';
+
+  @override
+  String get envOutdoorHint => 'GPSで距離を測定します。';
+
+  @override
+  String get envIndoorHint => 'GPSなし。時間のみ記録し、距離は -- と表示されます。';
+
+  @override
+  String get permLocationTitle => '位置情報へのアクセスが必要です';
+
+  @override
+  String get permLocationBody =>
+      '距離を測定するため、アプリの使用中に位置情報を使用します。データは端末内にのみ保存されます。';
+
+  @override
+  String get permAllow => '位置情報を許可';
+
+  @override
+  String get permDeniedBody => '位置情報がオフです。オフのままでは屋外の距離を測定できません。';
+
+  @override
+  String get permBlockedBody => '位置情報が完全に拒否されています。システム設定でオンにしてください。';
+
+  @override
+  String get permOpenSettings => '設定を開く';
+
+  @override
+  String get gpsUnavailableBody => 'このバージョンではGPS記録はまだ利用できません。屋内モードは利用できます。';
+
+  @override
+  String get simulatedBanner => 'シミュレーションデータ – 履歴には保存されません';
+
+  @override
+  String get startActivity => '開始';
+
+  @override
+  String get liveTime => '時間';
+
+  @override
+  String get liveDistance => '距離';
+
+  @override
+  String get livePace => 'ペース';
+
+  @override
+  String get liveSpeed => '速度';
+
+  @override
+  String get statusRecording => '記録中';
+
+  @override
+  String get statusPaused => '一時停止中';
+
+  @override
+  String get actionPause => '一時停止';
+
+  @override
+  String get actionResume => '再開';
+
+  @override
+  String get actionFinish => '終了';
+
+  @override
+  String get actionDiscard => '破棄';
+
+  @override
+  String get gapNotice => 'GPS信号が一時的に途切れました。時間は進み続け、欠けた部分は推定されません。';
+
+  @override
+  String get discardDialogTitle => 'このアクティビティを破棄しますか？';
+
+  @override
+  String get discardDialogBody => '何も保存されません。';
+
+  @override
+  String get keepGoing => '続ける';
+
+  @override
+  String get resultTitle => 'アクティビティの概要';
+
+  @override
+  String get shortWarningTitle => 'とても短いアクティビティ';
+
+  @override
+  String get shortWarningBody => 'このアクティビティは1分未満、または屋外で100 m未満です。保存することもできます。';
+
+  @override
+  String get saveActivity => '保存';
+
+  @override
+  String get saveNameHint => '名前（任意）';
+
+  @override
+  String get saveFailedTitle => '保存できませんでした';
+
+  @override
+  String get saveFailedBody => 'アクティビティは残っています。もう一度お試しください。';
+
+  @override
+  String get retry => '再試行';
+
+  @override
+  String get savedSimulated => 'シミュレーションのアクティビティ – 履歴には保存されません。';
+
+  @override
+  String get savedDone => 'アクティビティを保存しました';
+
+  @override
+  String get done => '完了';
+
+  @override
+  String get totalTime => '合計時間';
+
+  @override
+  String get movingTime => '移動時間';
+
+  @override
+  String get pausedTime => '一時停止時間';
+
+  @override
+  String get historyEmptyTitle => 'まだアクティビティがありません';
+
+  @override
+  String get historyEmptyBody => '完了したアクティビティはここに表示されます。';
+
+  @override
+  String get historyLoadError => '履歴を読み込めませんでした';
+
+  @override
+  String get loadMore => 'さらに読み込む';
+
+  @override
+  String get statsCountLabel => 'アクティビティ';
+
+  @override
+  String get statsDistanceLabel => '距離';
+
+  @override
+  String get statsTimeLabel => '移動時間';
+
+  @override
+  String get detailTitle => 'アクティビティの詳細';
+
+  @override
+  String get editDetails => '名前とメモを編集';
+
+  @override
+  String get fieldName => '名前';
+
+  @override
+  String get fieldNote => 'メモ';
+
+  @override
+  String get actionCancel => 'キャンセル';
+
+  @override
+  String get deleteActivity => '削除';
+
+  @override
+  String get deleteTitle => 'このアクティビティを削除しますか？';
+
+  @override
+  String get deleteBody => 'アクティビティとそのルートを完全に削除します。元に戻せません。';
+
+  @override
+  String get homeRecentOpen => '詳細を見る';
+
+  @override
+  String get mapSimulatedLabel => 'ルートのプレビュー（オフライン）';
+
+  @override
+  String get noRoutePoints => 'ルートは記録されていません';
+
+  @override
+  String get onboardingVideoFallback => '動画を再生できません';
 }

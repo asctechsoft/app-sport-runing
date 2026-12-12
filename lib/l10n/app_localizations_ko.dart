@@ -161,4 +161,199 @@ class AppLocalizationsKo extends AppLocalizations {
 
     return '$dateString';
   }
+
+  @override
+  String get runTitle => '활동 시작';
+
+  @override
+  String get typeRun => '달리기';
+
+  @override
+  String get typeWalk => '걷기';
+
+  @override
+  String get typeCycle => '자전거';
+
+  @override
+  String get envOutdoor => '야외';
+
+  @override
+  String get envIndoor => '실내';
+
+  @override
+  String get envOutdoorHint => 'GPS로 거리를 측정합니다.';
+
+  @override
+  String get envIndoorHint => 'GPS 없음. 시간만 기록하며 거리는 --로 표시됩니다.';
+
+  @override
+  String get permLocationTitle => '위치 접근 권한이 필요합니다';
+
+  @override
+  String get permLocationBody =>
+      '거리를 측정하기 위해 앱을 사용하는 동안 위치를 사용합니다. 데이터는 기기에만 저장됩니다.';
+
+  @override
+  String get permAllow => '위치 허용';
+
+  @override
+  String get permDeniedBody => '위치가 꺼져 있습니다. 위치가 없으면 야외 거리를 측정할 수 없습니다.';
+
+  @override
+  String get permBlockedBody => '위치 권한이 영구적으로 거부되었습니다. 시스템 설정에서 켜 주세요.';
+
+  @override
+  String get permOpenSettings => '설정 열기';
+
+  @override
+  String get gpsUnavailableBody =>
+      '이 버전에서는 아직 GPS 기록을 사용할 수 없습니다. 실내 모드는 사용할 수 있습니다.';
+
+  @override
+  String get simulatedBanner => '시뮬레이션 데이터 – 기록에 저장되지 않음';
+
+  @override
+  String get startActivity => '시작';
+
+  @override
+  String get liveTime => '시간';
+
+  @override
+  String get liveDistance => '거리';
+
+  @override
+  String get livePace => '페이스';
+
+  @override
+  String get liveSpeed => '속도';
+
+  @override
+  String get statusRecording => '기록 중';
+
+  @override
+  String get statusPaused => '일시정지됨';
+
+  @override
+  String get actionPause => '일시정지';
+
+  @override
+  String get actionResume => '계속';
+
+  @override
+  String get actionFinish => '종료';
+
+  @override
+  String get actionDiscard => '삭제';
+
+  @override
+  String get gapNotice => 'GPS 신호가 한동안 끊겼습니다. 시간은 계속 흘렀으며 누락된 구간은 추정하지 않습니다.';
+
+  @override
+  String get discardDialogTitle => '이 활동을 삭제할까요?';
+
+  @override
+  String get discardDialogBody => '아무것도 저장되지 않습니다.';
+
+  @override
+  String get keepGoing => '계속하기';
+
+  @override
+  String get resultTitle => '활동 요약';
+
+  @override
+  String get shortWarningTitle => '매우 짧은 활동';
+
+  @override
+  String get shortWarningBody =>
+      '이 활동은 1분 미만이거나 야외에서 100 m 미만입니다. 그래도 저장할 수 있습니다.';
+
+  @override
+  String get saveActivity => '저장';
+
+  @override
+  String get saveNameHint => '이름(선택)';
+
+  @override
+  String get saveFailedTitle => '저장할 수 없습니다';
+
+  @override
+  String get saveFailedBody => '활동은 그대로 있습니다. 다시 시도하세요.';
+
+  @override
+  String get retry => '다시 시도';
+
+  @override
+  String get savedSimulated => '시뮬레이션 활동 – 기록에 저장되지 않았습니다.';
+
+  @override
+  String get savedDone => '활동이 저장되었습니다';
+
+  @override
+  String get done => '완료';
+
+  @override
+  String get totalTime => '총 시간';
+
+  @override
+  String get movingTime => '이동 시간';
+
+  @override
+  String get pausedTime => '일시정지 시간';
+
+  @override
+  String get historyEmptyTitle => '아직 활동이 없습니다';
+
+  @override
+  String get historyEmptyBody => '완료한 활동이 여기에 표시됩니다.';
+
+  @override
+  String get historyLoadError => '기록을 불러올 수 없습니다';
+
+  @override
+  String get loadMore => '더 보기';
+
+  @override
+  String get statsCountLabel => '활동';
+
+  @override
+  String get statsDistanceLabel => '거리';
+
+  @override
+  String get statsTimeLabel => '이동 시간';
+
+  @override
+  String get detailTitle => '활동 상세';
+
+  @override
+  String get editDetails => '이름과 메모 편집';
+
+  @override
+  String get fieldName => '이름';
+
+  @override
+  String get fieldNote => '메모';
+
+  @override
+  String get actionCancel => '취소';
+
+  @override
+  String get deleteActivity => '삭제';
+
+  @override
+  String get deleteTitle => '이 활동을 삭제할까요?';
+
+  @override
+  String get deleteBody => '활동과 경로가 영구적으로 삭제됩니다. 되돌릴 수 없습니다.';
+
+  @override
+  String get homeRecentOpen => '상세 보기';
+
+  @override
+  String get mapSimulatedLabel => '경로 미리보기(오프라인)';
+
+  @override
+  String get noRoutePoints => '기록된 경로 없음';
+
+  @override
+  String get onboardingVideoFallback => '동영상을 재생할 수 없습니다';
 }

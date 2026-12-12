@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/history/presentation/activity_detail_screen.dart';
+import '../features/history/presentation/history_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/settings/presentation/language_screen.dart';
@@ -8,8 +10,9 @@ import '../features/settings/presentation/settings_screen.dart';
 import '../features/settings/presentation/theme_screen.dart';
 import '../features/settings/presentation/units_screen.dart';
 import '../features/splash/presentation/splash_screen.dart';
-import '../l10n/app_localizations.dart';
-import '../shared/widgets/coming_soon.dart';
+import '../features/tracking/presentation/live_tracking_screen.dart';
+import '../features/tracking/presentation/result_screen.dart';
+import '../features/tracking/presentation/run_setup_screen.dart';
 import 'app_shell.dart';
 
 /// Phase 1 routes. Run and History are honest placeholders until batches 3 and 4.
@@ -21,6 +24,21 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/onboarding',
         builder: (context, state) => const OnboardingScreen(),
+      ),
+      GoRoute(
+        path: '/tracking',
+        builder: (context, state) => const LiveTrackingScreen(),
+        routes: [
+          GoRoute(
+            path: 'result',
+            builder: (context, state) => const ResultScreen(),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: '/activity/:id',
+        builder: (context, state) =>
+            ActivityDetailScreen(id: state.pathParameters['id']!),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(navigationShell: shell),
@@ -37,8 +55,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/run',
-                builder: (context, state) =>
-                    ComingSoon(title: AppLocalizations.of(context).tabRun),
+                builder: (context, state) => const RunSetupScreen(),
               ),
             ],
           ),
@@ -46,8 +63,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/history',
-                builder: (context, state) =>
-                    ComingSoon(title: AppLocalizations.of(context).tabHistory),
+                builder: (context, state) => const HistoryScreen(),
               ),
             ],
           ),

@@ -165,4 +165,203 @@ class AppLocalizationsEn extends AppLocalizations {
 
     return '$dateString';
   }
+
+  @override
+  String get runTitle => 'Start an activity';
+
+  @override
+  String get typeRun => 'Run';
+
+  @override
+  String get typeWalk => 'Walk';
+
+  @override
+  String get typeCycle => 'Cycle';
+
+  @override
+  String get envOutdoor => 'Outdoor';
+
+  @override
+  String get envIndoor => 'Indoor';
+
+  @override
+  String get envOutdoorHint => 'Uses GPS to measure distance.';
+
+  @override
+  String get envIndoorHint => 'No GPS. Records time only; distance shows --.';
+
+  @override
+  String get permLocationTitle => 'Location access needed';
+
+  @override
+  String get permLocationBody =>
+      'Sport Running uses your location while the app is open to measure distance. It stays on your device.';
+
+  @override
+  String get permAllow => 'Allow location';
+
+  @override
+  String get permDeniedBody =>
+      'Location is off. Without it, outdoor distance cannot be measured.';
+
+  @override
+  String get permBlockedBody =>
+      'Location was denied permanently. Turn it on in system settings.';
+
+  @override
+  String get permOpenSettings => 'Open settings';
+
+  @override
+  String get gpsUnavailableBody =>
+      'GPS recording is not available in this build yet. Indoor mode works.';
+
+  @override
+  String get simulatedBanner => 'SIMULATED DATA – not saved to history';
+
+  @override
+  String get startActivity => 'Start';
+
+  @override
+  String get liveTime => 'Time';
+
+  @override
+  String get liveDistance => 'Distance';
+
+  @override
+  String get livePace => 'Pace';
+
+  @override
+  String get liveSpeed => 'Speed';
+
+  @override
+  String get statusRecording => 'Recording';
+
+  @override
+  String get statusPaused => 'Paused';
+
+  @override
+  String get actionPause => 'Pause';
+
+  @override
+  String get actionResume => 'Resume';
+
+  @override
+  String get actionFinish => 'Finish';
+
+  @override
+  String get actionDiscard => 'Discard';
+
+  @override
+  String get gapNotice =>
+      'GPS signal was lost for a while. Time kept running; the missing part is not estimated.';
+
+  @override
+  String get discardDialogTitle => 'Discard this activity?';
+
+  @override
+  String get discardDialogBody => 'Nothing will be saved.';
+
+  @override
+  String get keepGoing => 'Keep going';
+
+  @override
+  String get resultTitle => 'Activity summary';
+
+  @override
+  String get shortWarningTitle => 'Very short activity';
+
+  @override
+  String get shortWarningBody =>
+      'This activity is under 1 minute or, outdoors, under 100 m. You can still save it.';
+
+  @override
+  String get saveActivity => 'Save';
+
+  @override
+  String get saveNameHint => 'Name (optional)';
+
+  @override
+  String get saveFailedTitle => 'Could not save';
+
+  @override
+  String get saveFailedBody => 'Your activity is still here. Try again.';
+
+  @override
+  String get retry => 'Try again';
+
+  @override
+  String get savedSimulated => 'Simulated activity – not saved to history.';
+
+  @override
+  String get savedDone => 'Activity saved';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get totalTime => 'Total time';
+
+  @override
+  String get movingTime => 'Moving time';
+
+  @override
+  String get pausedTime => 'Paused time';
+
+  @override
+  String get historyEmptyTitle => 'No activities yet';
+
+  @override
+  String get historyEmptyBody => 'Finished activities appear here.';
+
+  @override
+  String get historyLoadError => 'Could not load history';
+
+  @override
+  String get loadMore => 'Load more';
+
+  @override
+  String get statsCountLabel => 'Activities';
+
+  @override
+  String get statsDistanceLabel => 'Distance';
+
+  @override
+  String get statsTimeLabel => 'Moving time';
+
+  @override
+  String get detailTitle => 'Activity details';
+
+  @override
+  String get editDetails => 'Edit name and note';
+
+  @override
+  String get fieldName => 'Name';
+
+  @override
+  String get fieldNote => 'Note';
+
+  @override
+  String get actionCancel => 'Cancel';
+
+  @override
+  String get deleteActivity => 'Delete';
+
+  @override
+  String get deleteTitle => 'Delete this activity?';
+
+  @override
+  String get deleteBody =>
+      'This permanently deletes the activity and its route. It cannot be undone.';
+
+  @override
+  String get homeRecentOpen => 'View details';
+
+  @override
+  String get mapSimulatedLabel => 'Route preview (offline)';
+
+  @override
+  String get noRoutePoints => 'No route recorded';
+
+  @override
+  String get onboardingVideoFallback => 'Video unavailable';
 }

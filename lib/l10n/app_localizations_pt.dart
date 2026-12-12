@@ -165,6 +165,207 @@ class AppLocalizationsPt extends AppLocalizations {
 
     return '$dateString';
   }
+
+  @override
+  String get runTitle => 'Iniciar uma atividade';
+
+  @override
+  String get typeRun => 'Corrida';
+
+  @override
+  String get typeWalk => 'Caminhada';
+
+  @override
+  String get typeCycle => 'Ciclismo';
+
+  @override
+  String get envOutdoor => 'Ao ar livre';
+
+  @override
+  String get envIndoor => 'Em ambiente fechado';
+
+  @override
+  String get envOutdoorHint => 'Usa o GPS para medir a distância.';
+
+  @override
+  String get envIndoorHint =>
+      'Sem GPS. Registra só o tempo; a distância mostra --.';
+
+  @override
+  String get permLocationTitle => 'Acesso à localização necessário';
+
+  @override
+  String get permLocationBody =>
+      'O Sport Running usa sua localização enquanto o app está aberto para medir a distância. Ela fica no seu dispositivo.';
+
+  @override
+  String get permAllow => 'Permitir localização';
+
+  @override
+  String get permDeniedBody =>
+      'A localização está desativada. Sem ela, a distância ao ar livre não pode ser medida.';
+
+  @override
+  String get permBlockedBody =>
+      'A localização foi negada permanentemente. Ative-a nas configurações do sistema.';
+
+  @override
+  String get permOpenSettings => 'Abrir configurações';
+
+  @override
+  String get gpsUnavailableBody =>
+      'A gravação com GPS ainda não está disponível nesta versão. O modo em ambiente fechado funciona.';
+
+  @override
+  String get simulatedBanner => 'DADOS SIMULADOS – não salvos no histórico';
+
+  @override
+  String get startActivity => 'Iniciar';
+
+  @override
+  String get liveTime => 'Tempo';
+
+  @override
+  String get liveDistance => 'Distância';
+
+  @override
+  String get livePace => 'Ritmo';
+
+  @override
+  String get liveSpeed => 'Velocidade';
+
+  @override
+  String get statusRecording => 'Gravando';
+
+  @override
+  String get statusPaused => 'Pausado';
+
+  @override
+  String get actionPause => 'Pausar';
+
+  @override
+  String get actionResume => 'Retomar';
+
+  @override
+  String get actionFinish => 'Concluir';
+
+  @override
+  String get actionDiscard => 'Descartar';
+
+  @override
+  String get gapNotice =>
+      'O sinal de GPS foi perdido por um tempo. O tempo continuou; o trecho que falta não é estimado.';
+
+  @override
+  String get discardDialogTitle => 'Descartar esta atividade?';
+
+  @override
+  String get discardDialogBody => 'Nada será salvo.';
+
+  @override
+  String get keepGoing => 'Continuar';
+
+  @override
+  String get resultTitle => 'Resumo da atividade';
+
+  @override
+  String get shortWarningTitle => 'Atividade muito curta';
+
+  @override
+  String get shortWarningBody =>
+      'Esta atividade tem menos de 1 minuto ou, ao ar livre, menos de 100 m. Você ainda pode salvá-la.';
+
+  @override
+  String get saveActivity => 'Salvar';
+
+  @override
+  String get saveNameHint => 'Nome (opcional)';
+
+  @override
+  String get saveFailedTitle => 'Não foi possível salvar';
+
+  @override
+  String get saveFailedBody =>
+      'Sua atividade ainda está aqui. Tente novamente.';
+
+  @override
+  String get retry => 'Tentar novamente';
+
+  @override
+  String get savedSimulated => 'Atividade simulada – não salva no histórico.';
+
+  @override
+  String get savedDone => 'Atividade salva';
+
+  @override
+  String get done => 'Concluído';
+
+  @override
+  String get totalTime => 'Tempo total';
+
+  @override
+  String get movingTime => 'Tempo em movimento';
+
+  @override
+  String get pausedTime => 'Tempo pausado';
+
+  @override
+  String get historyEmptyTitle => 'Nenhuma atividade ainda';
+
+  @override
+  String get historyEmptyBody => 'As atividades concluídas aparecem aqui.';
+
+  @override
+  String get historyLoadError => 'Não foi possível carregar o histórico';
+
+  @override
+  String get loadMore => 'Carregar mais';
+
+  @override
+  String get statsCountLabel => 'Atividades';
+
+  @override
+  String get statsDistanceLabel => 'Distância';
+
+  @override
+  String get statsTimeLabel => 'Tempo em movimento';
+
+  @override
+  String get detailTitle => 'Detalhes da atividade';
+
+  @override
+  String get editDetails => 'Editar nome e nota';
+
+  @override
+  String get fieldName => 'Nome';
+
+  @override
+  String get fieldNote => 'Nota';
+
+  @override
+  String get actionCancel => 'Cancelar';
+
+  @override
+  String get deleteActivity => 'Excluir';
+
+  @override
+  String get deleteTitle => 'Excluir esta atividade?';
+
+  @override
+  String get deleteBody =>
+      'Isso exclui permanentemente a atividade e o percurso. Não pode ser desfeito.';
+
+  @override
+  String get homeRecentOpen => 'Ver detalhes';
+
+  @override
+  String get mapSimulatedLabel => 'Prévia do percurso (offline)';
+
+  @override
+  String get noRoutePoints => 'Nenhum percurso registrado';
+
+  @override
+  String get onboardingVideoFallback => 'Vídeo indisponível';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

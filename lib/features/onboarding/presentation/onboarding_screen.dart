@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../data/preferences/settings_providers.dart';
 import '../../../l10n/app_localizations.dart';
+import 'onboarding_video.dart';
 
 /// SCR-02..04. Three pages with Continue / Skip / Get started and page dots.
 /// The 6-second illustration videos are not wired yet (asset management and video playback
@@ -69,6 +70,8 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 itemCount: _pageCount,
                 onPageChanged: (i) => setState(() => _page = i),
                 itemBuilder: (context, i) => _OnboardingPage(
+                  asset: 'assets/videos/onboarding_${i + 1}.mp4',
+                  active: i == _page,
                   icon: pages[i].$1,
                   title: pages[i].$2,
                   body: pages[i].$3,
@@ -115,11 +118,15 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
 class _OnboardingPage extends StatelessWidget {
   const _OnboardingPage({
+    required this.asset,
+    required this.active,
     required this.icon,
     required this.title,
     required this.body,
   });
 
+  final String asset;
+  final bool active;
   final IconData icon;
   final String title;
   final String body;
@@ -133,10 +140,19 @@ class _OnboardingPage extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          CircleAvatar(
-            radius: 72,
-            backgroundColor: scheme.surfaceContainerHighest,
-            child: Icon(icon, size: 72, color: scheme.primary),
+          Flexible(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxHeight: 320),
+              child: OnboardingVideo(
+                asset: asset,
+                active: active,
+                fallback: CircleAvatar(
+                  radius: 72,
+                  backgroundColor: scheme.surfaceContainerHighest,
+                  child: Icon(icon, size: 72, color: scheme.primary),
+                ),
+              ),
+            ),
           ),
           const SizedBox(height: 32),
           Text(

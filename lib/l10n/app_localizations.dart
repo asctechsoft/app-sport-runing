@@ -401,6 +401,390 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{date}'**
   String homeDateHeading(DateTime date);
+
+  /// No description provided for @runTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start an activity'**
+  String get runTitle;
+
+  /// No description provided for @typeRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run'**
+  String get typeRun;
+
+  /// No description provided for @typeWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk'**
+  String get typeWalk;
+
+  /// No description provided for @typeCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cycle'**
+  String get typeCycle;
+
+  /// No description provided for @envOutdoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Outdoor'**
+  String get envOutdoor;
+
+  /// No description provided for @envIndoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Indoor'**
+  String get envIndoor;
+
+  /// No description provided for @envOutdoorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses GPS to measure distance.'**
+  String get envOutdoorHint;
+
+  /// No description provided for @envIndoorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No GPS. Records time only; distance shows --.'**
+  String get envIndoorHint;
+
+  /// No description provided for @permLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Location access needed'**
+  String get permLocationTitle;
+
+  /// No description provided for @permLocationBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Sport Running uses your location while the app is open to measure distance. It stays on your device.'**
+  String get permLocationBody;
+
+  /// No description provided for @permAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow location'**
+  String get permAllow;
+
+  /// No description provided for @permDeniedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off. Without it, outdoor distance cannot be measured.'**
+  String get permDeniedBody;
+
+  /// No description provided for @permBlockedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Location was denied permanently. Turn it on in system settings.'**
+  String get permBlockedBody;
+
+  /// No description provided for @permOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get permOpenSettings;
+
+  /// No description provided for @gpsUnavailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS recording is not available in this build yet. Indoor mode works.'**
+  String get gpsUnavailableBody;
+
+  /// No description provided for @simulatedBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'SIMULATED DATA – not saved to history'**
+  String get simulatedBanner;
+
+  /// No description provided for @startActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get startActivity;
+
+  /// No description provided for @liveTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get liveTime;
+
+  /// No description provided for @liveDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get liveDistance;
+
+  /// No description provided for @livePace.
+  ///
+  /// In en, this message translates to:
+  /// **'Pace'**
+  String get livePace;
+
+  /// No description provided for @liveSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed'**
+  String get liveSpeed;
+
+  /// No description provided for @statusRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording'**
+  String get statusRecording;
+
+  /// No description provided for @statusPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get statusPaused;
+
+  /// No description provided for @actionPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get actionPause;
+
+  /// No description provided for @actionResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get actionResume;
+
+  /// No description provided for @actionFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get actionFinish;
+
+  /// No description provided for @actionDiscard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get actionDiscard;
+
+  /// No description provided for @gapNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS signal was lost for a while. Time kept running; the missing part is not estimated.'**
+  String get gapNotice;
+
+  /// No description provided for @discardDialogTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard this activity?'**
+  String get discardDialogTitle;
+
+  /// No description provided for @discardDialogBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing will be saved.'**
+  String get discardDialogBody;
+
+  /// No description provided for @keepGoing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep going'**
+  String get keepGoing;
+
+  /// No description provided for @resultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity summary'**
+  String get resultTitle;
+
+  /// No description provided for @shortWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Very short activity'**
+  String get shortWarningTitle;
+
+  /// No description provided for @shortWarningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This activity is under 1 minute or, outdoors, under 100 m. You can still save it.'**
+  String get shortWarningBody;
+
+  /// No description provided for @saveActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get saveActivity;
+
+  /// No description provided for @saveNameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (optional)'**
+  String get saveNameHint;
+
+  /// No description provided for @saveFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save'**
+  String get saveFailedTitle;
+
+  /// No description provided for @saveFailedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your activity is still here. Try again.'**
+  String get saveFailedBody;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retry;
+
+  /// No description provided for @savedSimulated.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated activity – not saved to history.'**
+  String get savedSimulated;
+
+  /// No description provided for @savedDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity saved'**
+  String get savedDone;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @totalTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Total time'**
+  String get totalTime;
+
+  /// No description provided for @movingTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving time'**
+  String get movingTime;
+
+  /// No description provided for @pausedTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused time'**
+  String get pausedTime;
+
+  /// No description provided for @historyEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No activities yet'**
+  String get historyEmptyTitle;
+
+  /// No description provided for @historyEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished activities appear here.'**
+  String get historyEmptyBody;
+
+  /// No description provided for @historyLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load history'**
+  String get historyLoadError;
+
+  /// No description provided for @loadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get loadMore;
+
+  /// No description provided for @statsCountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Activities'**
+  String get statsCountLabel;
+
+  /// No description provided for @statsDistanceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance'**
+  String get statsDistanceLabel;
+
+  /// No description provided for @statsTimeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Moving time'**
+  String get statsTimeLabel;
+
+  /// No description provided for @detailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity details'**
+  String get detailTitle;
+
+  /// No description provided for @editDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit name and note'**
+  String get editDetails;
+
+  /// No description provided for @fieldName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get fieldName;
+
+  /// No description provided for @fieldNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get fieldNote;
+
+  /// No description provided for @actionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get actionCancel;
+
+  /// No description provided for @deleteActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get deleteActivity;
+
+  /// No description provided for @deleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this activity?'**
+  String get deleteTitle;
+
+  /// No description provided for @deleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes the activity and its route. It cannot be undone.'**
+  String get deleteBody;
+
+  /// No description provided for @homeRecentOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'View details'**
+  String get homeRecentOpen;
+
+  /// No description provided for @mapSimulatedLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Route preview (offline)'**
+  String get mapSimulatedLabel;
+
+  /// No description provided for @noRoutePoints.
+  ///
+  /// In en, this message translates to:
+  /// **'No route recorded'**
+  String get noRoutePoints;
+
+  /// No description provided for @onboardingVideoFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Video unavailable'**
+  String get onboardingVideoFallback;
 }
 
 class _AppLocalizationsDelegate

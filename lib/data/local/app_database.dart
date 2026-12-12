@@ -14,9 +14,78 @@ class AppSettings extends Table {
   Set<Column<Object>> get primaryKey => {key};
 }
 
-/// Local database (ADR-006). Schema v1 holds settings only; activity tables
-/// are added in task B3-T02 together with a tested migration.
-@DriftDatabase(tables: [AppSettings])
+/// A finished activity (data-model.md `activity_sessions`, Proposed fields). Measures are stored in
+/// SI units; nullable columns mean "not measured" and are never filled with 0.
+/// Only saved activities live here: in-progress state is held in memory until recovery (B3-T12)
+/// is designed after spike S-06.
+@DataClassName('ActivityRow')
+class Activities extends Table {
+  TextColumn get id => text()();
+
+  TextColumn get type => text()();
+
+  TextColumn get environment => text()();
+
+  DateTimeColumn get startedAtUtc => dateTime()();
+
+  DateTimeColumn get endedAtUtc => dateTime()();
+
+  IntColumn get tzOffsetMin => integer()();
+
+  IntColumn get totalTimeMs => integer()();
+
+  IntColumn get movingTimeMs => integer()();
+
+  IntColumn get pausedTimeMs => integer()();
+
+  RealColumn get distanceM => real().nullable()();
+
+  TextColumn get name => text().nullable()();
+
+  TextColumn get note => text().nullable()();
+
+  TextColumn get appVersion => text().nullable()();
+
+  DateTimeColumn get createdAt => dateTime()();
+
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {id};
+}
+
+/// Raw GPS points kept in full (accuracy, flags, segment) so metrics can be recomputed later.
+@DataClassName('TrackPointRow')
+class TrackPoints extends Table {
+  TextColumn get sessionId =>
+      text().references(Activities, #id, onDelete: KeyAction.cascade)();
+
+  IntColumn get seq => integer()();
+
+  DateTimeColumn get tsUtc => dateTime()();
+
+  IntColumn get monoMs => integer()();
+
+  RealColumn get lat => real()();
+
+  RealColumn get lon => real()();
+
+  RealColumn get hAccM => real()();
+
+  RealColumn get altM => real().nullable()();
+
+  RealColumn get speedMps => real().nullable()();
+
+  IntColumn get segmentId => integer()();
+
+  IntColumn get flags => integer()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {sessionId, seq};
+}
+
+/// Local database (ADR-006). v1: settings. v2 (B3-T02): activities and track points.
+@DriftDatabase(tables: [AppSettings, Activities, TrackPoints])
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(driftDatabase(name: 'sport_running'));
 
@@ -24,11 +93,26 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(super.executor);
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
+
+  static final _activitiesStartedIndex = Index(
+    'idx_activities_started',
+    'CREATE INDEX idx_activities_started ON activities (started_at_utc DESC)',
+  );
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-    onCreate: (m) => m.createAll(),
+    onCreate: (m) async {
+      await m.createAll();
+      await m.createIndex(_activitiesStartedIndex);
+    },
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.createTable(activities);
+        await m.createTable(trackPoints);
+        await m.createIndex(_activitiesStartedIndex);
+      }
+    },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
     },

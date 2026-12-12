@@ -164,4 +164,205 @@ class AppLocalizationsVi extends AppLocalizations {
 
     return '$dateString';
   }
+
+  @override
+  String get runTitle => 'Bắt đầu hoạt động';
+
+  @override
+  String get typeRun => 'Chạy bộ';
+
+  @override
+  String get typeWalk => 'Đi bộ';
+
+  @override
+  String get typeCycle => 'Đạp xe';
+
+  @override
+  String get envOutdoor => 'Ngoài trời';
+
+  @override
+  String get envIndoor => 'Trong nhà';
+
+  @override
+  String get envOutdoorHint => 'Dùng GPS để đo quãng đường.';
+
+  @override
+  String get envIndoorHint =>
+      'Không dùng GPS. Chỉ ghi thời gian; quãng đường hiển thị --.';
+
+  @override
+  String get permLocationTitle => 'Cần quyền vị trí';
+
+  @override
+  String get permLocationBody =>
+      'Sport Running dùng vị trí của bạn khi ứng dụng đang mở để đo quãng đường. Dữ liệu chỉ lưu trên thiết bị.';
+
+  @override
+  String get permAllow => 'Cho phép vị trí';
+
+  @override
+  String get permDeniedBody =>
+      'Quyền vị trí đang tắt. Không có quyền này thì không đo được quãng đường ngoài trời.';
+
+  @override
+  String get permBlockedBody =>
+      'Quyền vị trí đã bị từ chối vĩnh viễn. Hãy bật trong cài đặt hệ thống.';
+
+  @override
+  String get permOpenSettings => 'Mở cài đặt';
+
+  @override
+  String get gpsUnavailableBody =>
+      'Bản này chưa hỗ trợ ghi GPS. Chế độ Trong nhà vẫn dùng được.';
+
+  @override
+  String get simulatedBanner => 'DỮ LIỆU GIẢ LẬP – không lưu vào lịch sử';
+
+  @override
+  String get startActivity => 'Bắt đầu';
+
+  @override
+  String get liveTime => 'Thời gian';
+
+  @override
+  String get liveDistance => 'Quãng đường';
+
+  @override
+  String get livePace => 'Pace';
+
+  @override
+  String get liveSpeed => 'Tốc độ';
+
+  @override
+  String get statusRecording => 'Đang ghi';
+
+  @override
+  String get statusPaused => 'Đã tạm dừng';
+
+  @override
+  String get actionPause => 'Tạm dừng';
+
+  @override
+  String get actionResume => 'Tiếp tục';
+
+  @override
+  String get actionFinish => 'Kết thúc';
+
+  @override
+  String get actionDiscard => 'Hủy bỏ';
+
+  @override
+  String get gapNotice =>
+      'Tín hiệu GPS bị mất một lúc. Thời gian vẫn chạy; đoạn thiếu không được ước tính.';
+
+  @override
+  String get discardDialogTitle => 'Hủy hoạt động này?';
+
+  @override
+  String get discardDialogBody => 'Sẽ không có gì được lưu.';
+
+  @override
+  String get keepGoing => 'Tiếp tục ghi';
+
+  @override
+  String get resultTitle => 'Tóm tắt hoạt động';
+
+  @override
+  String get shortWarningTitle => 'Hoạt động rất ngắn';
+
+  @override
+  String get shortWarningBody =>
+      'Hoạt động này dưới 1 phút hoặc, ngoài trời, dưới 100 m. Bạn vẫn có thể lưu.';
+
+  @override
+  String get saveActivity => 'Lưu';
+
+  @override
+  String get saveNameHint => 'Tên (không bắt buộc)';
+
+  @override
+  String get saveFailedTitle => 'Không lưu được';
+
+  @override
+  String get saveFailedBody => 'Hoạt động của bạn vẫn còn đây. Hãy thử lại.';
+
+  @override
+  String get retry => 'Thử lại';
+
+  @override
+  String get savedSimulated => 'Hoạt động giả lập – không lưu vào lịch sử.';
+
+  @override
+  String get savedDone => 'Đã lưu hoạt động';
+
+  @override
+  String get done => 'Xong';
+
+  @override
+  String get totalTime => 'Tổng thời gian';
+
+  @override
+  String get movingTime => 'Thời gian vận động';
+
+  @override
+  String get pausedTime => 'Thời gian tạm dừng';
+
+  @override
+  String get historyEmptyTitle => 'Chưa có hoạt động nào';
+
+  @override
+  String get historyEmptyBody =>
+      'Các hoạt động đã hoàn thành sẽ hiển thị ở đây.';
+
+  @override
+  String get historyLoadError => 'Không tải được lịch sử';
+
+  @override
+  String get loadMore => 'Tải thêm';
+
+  @override
+  String get statsCountLabel => 'Hoạt động';
+
+  @override
+  String get statsDistanceLabel => 'Quãng đường';
+
+  @override
+  String get statsTimeLabel => 'Thời gian vận động';
+
+  @override
+  String get detailTitle => 'Chi tiết hoạt động';
+
+  @override
+  String get editDetails => 'Sửa tên và ghi chú';
+
+  @override
+  String get fieldName => 'Tên';
+
+  @override
+  String get fieldNote => 'Ghi chú';
+
+  @override
+  String get actionCancel => 'Hủy';
+
+  @override
+  String get deleteActivity => 'Xóa';
+
+  @override
+  String get deleteTitle => 'Xóa hoạt động này?';
+
+  @override
+  String get deleteBody =>
+      'Thao tác này xóa vĩnh viễn hoạt động và lộ trình của nó. Không thể hoàn tác.';
+
+  @override
+  String get homeRecentOpen => 'Xem chi tiết';
+
+  @override
+  String get mapSimulatedLabel => 'Xem trước lộ trình (ngoại tuyến)';
+
+  @override
+  String get noRoutePoints => 'Không có lộ trình được ghi';
+
+  @override
+  String get onboardingVideoFallback => 'Không phát được video';
 }

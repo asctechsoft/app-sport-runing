@@ -166,4 +166,207 @@ class AppLocalizationsDe extends AppLocalizations {
 
     return '$dateString';
   }
+
+  @override
+  String get runTitle => 'Aktivität starten';
+
+  @override
+  String get typeRun => 'Laufen';
+
+  @override
+  String get typeWalk => 'Gehen';
+
+  @override
+  String get typeCycle => 'Radfahren';
+
+  @override
+  String get envOutdoor => 'Draußen';
+
+  @override
+  String get envIndoor => 'Drinnen';
+
+  @override
+  String get envOutdoorHint => 'Nutzt GPS zur Streckenmessung.';
+
+  @override
+  String get envIndoorHint =>
+      'Kein GPS. Nur die Zeit wird erfasst; die Strecke zeigt --.';
+
+  @override
+  String get permLocationTitle => 'Standortzugriff erforderlich';
+
+  @override
+  String get permLocationBody =>
+      'Sport Running nutzt deinen Standort, solange die App geöffnet ist, um die Strecke zu messen. Er bleibt auf deinem Gerät.';
+
+  @override
+  String get permAllow => 'Standort erlauben';
+
+  @override
+  String get permDeniedBody =>
+      'Standort ist aus. Ohne ihn kann die Strecke draußen nicht gemessen werden.';
+
+  @override
+  String get permBlockedBody =>
+      'Der Standort wurde dauerhaft verweigert. Aktiviere ihn in den Systemeinstellungen.';
+
+  @override
+  String get permOpenSettings => 'Einstellungen öffnen';
+
+  @override
+  String get gpsUnavailableBody =>
+      'GPS-Aufzeichnung ist in dieser Version noch nicht verfügbar. Der Indoor-Modus funktioniert.';
+
+  @override
+  String get simulatedBanner =>
+      'SIMULIERTE DATEN – nicht im Verlauf gespeichert';
+
+  @override
+  String get startActivity => 'Start';
+
+  @override
+  String get liveTime => 'Zeit';
+
+  @override
+  String get liveDistance => 'Strecke';
+
+  @override
+  String get livePace => 'Pace';
+
+  @override
+  String get liveSpeed => 'Tempo';
+
+  @override
+  String get statusRecording => 'Aufzeichnung';
+
+  @override
+  String get statusPaused => 'Pausiert';
+
+  @override
+  String get actionPause => 'Pause';
+
+  @override
+  String get actionResume => 'Fortsetzen';
+
+  @override
+  String get actionFinish => 'Beenden';
+
+  @override
+  String get actionDiscard => 'Verwerfen';
+
+  @override
+  String get gapNotice =>
+      'Das GPS-Signal war zeitweise weg. Die Zeit lief weiter; der fehlende Teil wird nicht geschätzt.';
+
+  @override
+  String get discardDialogTitle => 'Diese Aktivität verwerfen?';
+
+  @override
+  String get discardDialogBody => 'Es wird nichts gespeichert.';
+
+  @override
+  String get keepGoing => 'Weitermachen';
+
+  @override
+  String get resultTitle => 'Aktivitätszusammenfassung';
+
+  @override
+  String get shortWarningTitle => 'Sehr kurze Aktivität';
+
+  @override
+  String get shortWarningBody =>
+      'Diese Aktivität dauert unter 1 Minute oder ist draußen kürzer als 100 m. Du kannst sie trotzdem speichern.';
+
+  @override
+  String get saveActivity => 'Speichern';
+
+  @override
+  String get saveNameHint => 'Name (optional)';
+
+  @override
+  String get saveFailedTitle => 'Speichern fehlgeschlagen';
+
+  @override
+  String get saveFailedBody =>
+      'Deine Aktivität ist noch da. Versuche es erneut.';
+
+  @override
+  String get retry => 'Erneut versuchen';
+
+  @override
+  String get savedSimulated =>
+      'Simulierte Aktivität – nicht im Verlauf gespeichert.';
+
+  @override
+  String get savedDone => 'Aktivität gespeichert';
+
+  @override
+  String get done => 'Fertig';
+
+  @override
+  String get totalTime => 'Gesamtzeit';
+
+  @override
+  String get movingTime => 'Bewegungszeit';
+
+  @override
+  String get pausedTime => 'Pausenzeit';
+
+  @override
+  String get historyEmptyTitle => 'Noch keine Aktivitäten';
+
+  @override
+  String get historyEmptyBody => 'Beendete Aktivitäten erscheinen hier.';
+
+  @override
+  String get historyLoadError => 'Verlauf konnte nicht geladen werden';
+
+  @override
+  String get loadMore => 'Mehr laden';
+
+  @override
+  String get statsCountLabel => 'Aktivitäten';
+
+  @override
+  String get statsDistanceLabel => 'Strecke';
+
+  @override
+  String get statsTimeLabel => 'Bewegungszeit';
+
+  @override
+  String get detailTitle => 'Aktivitätsdetails';
+
+  @override
+  String get editDetails => 'Name und Notiz bearbeiten';
+
+  @override
+  String get fieldName => 'Name';
+
+  @override
+  String get fieldNote => 'Notiz';
+
+  @override
+  String get actionCancel => 'Abbrechen';
+
+  @override
+  String get deleteActivity => 'Löschen';
+
+  @override
+  String get deleteTitle => 'Diese Aktivität löschen?';
+
+  @override
+  String get deleteBody =>
+      'Dadurch werden die Aktivität und ihre Route endgültig gelöscht. Das kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get homeRecentOpen => 'Details ansehen';
+
+  @override
+  String get mapSimulatedLabel => 'Routenvorschau (offline)';
+
+  @override
+  String get noRoutePoints => 'Keine Route aufgezeichnet';
+
+  @override
+  String get onboardingVideoFallback => 'Video nicht verfügbar';
 }

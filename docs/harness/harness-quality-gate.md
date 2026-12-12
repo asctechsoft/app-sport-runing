@@ -130,3 +130,27 @@ Hiện tại: sửa `.claude/settings*.json`, `scripts/hooks`, `quality-gate.ps1
 | P6 | Hook `InstructionsLoaded` (ghi nhật ký tệp nạp) để chứng minh CLAUDE.md/rules được nạp mỗi phiên | Bằng chứng nạp | Tài liệu nói tồn tại; **bản hỗ trợ trong 2.1.195 chưa xác nhận** | Technical Lead |
 
 Khuyến nghị: P2 + P3 trước (rẻ, nằm trong dự án), P1/P4 nếu muốn khóa ở mức hệ điều hành. Chưa có đề xuất nào được áp dụng.
+
+## 10. Đề xuất P7: giảm số lần xin quyền khi lập trình thường ngày (V0.3, chờ PO phê duyệt một lần)
+
+Trạng thái: **Proposed – chưa áp dụng**. Không có tệp kiểm soát nào bị đổi cho tới khi PO chạy `docs/harness/po-apply-p7-permissions.ps1 -ApprovedBy "<tên>"`. Tập lệnh tự sao lưu, áp dụng, chạy `scripts/test-harness.ps1`; chỉ khi toàn bộ đạt mới ghi lại Control Baseline, nếu lỗi thì khôi phục bản gốc và dừng.
+
+**Nguyên tắc:** chỉ nới thao tác đọc/sinh mã/build debug trong dự án. Mọi thứ ảnh hưởng phụ thuộc, bí mật, lịch sử Git, phát hành, tệp kiểm soát vẫn bị chặn hoặc hỏi. Danh sách `deny` **không đổi** (tập lệnh tự so sánh trước/sau và từ chối nếu khác).
+
+| # | Thay đổi | Lý do (điểm vướng thực tế đã gặp) | Rủi ro còn lại / cách chặn |
+|---|---|---|---|
+| 1 | `allow` thêm biến thể `powershell -NoProfile -File scripts/{check-docs,quality-gate,test-harness}.ps1` | Danh sách cũ chỉ khớp dạng `powershell.exe -ExecutionPolicy ...` | Cùng tập lệnh đã được Control Baseline bảo vệ |
+| 2 | `allow` thêm `flutter gen-l10n`, `dart run build_runner build*`, `flutter pub get`, `dart pub get` | Sinh mã và giải quyết phụ thuộc **đã có trong pubspec**, không thêm gói | `pub add/upgrade/downgrade/remove` vẫn **hỏi** |
+| 3 | `allow` thêm `flutter build apk --debug*`. `release`, `profile`, `appbundle`, `ipa` và `flutter build apk` trần (mặc định là release) vẫn hỏi | Build APK debug nội bộ không có rủi ro phát hành | Hook `flutter-build` đổi từ "hỏi mọi build" thành "hỏi, trừ `build apk --debug` không kèm `--release/--profile`"; trường hợp lạ thì hỏi |
+| 4 | `allow` thêm `git add *`, `git restore --staged *`, `git reset -q -- *` | Chuẩn bị commit, bỏ stage | Hook vẫn **chặn** `git add -f/--force` và tệp nhạy cảm; `reset --hard`, `clean`, push, merge vẫn trong `deny`. **`git commit` vẫn hỏi** |
+| 5 | `allow` thêm lệnh nhẹ: `cd`, `ls`, `wc`, `head`, `tail`, `cat`, `mkdir -p`, `touch` | Lệnh phụ trợ trong chuỗi gây hỏi | Hook vẫn chặn đọc tệp bí mật, `cd`/ghi ngoài dự án, sửa tệp kiểm soát |
+| 6 | `allow` ghi thêm `assets/**`, `spikes/**`, `l10n.yaml`. `pubspec.yaml`, `analysis_options.yaml`, `android/**` chuyển sang **hỏi tường minh** | Tài nguyên, mã spike (dự án riêng, không vào sản phẩm) | Đổi phụ thuộc, nới lint, thêm quyền Android vẫn là quyết định cần PO thấy |
+| 7 | Hook `design-assets`: cho phép **sao chép từ** `docs/design/*` tới đích ngoài thư mục đó | Việc đưa logo/video vào `assets/` bị chặn nhầm dù chỉ đọc tệp gốc | Ghi, xóa, đổi tên, đè vào `docs/design/*`, sao chép design→design, hoặc chuỗi lệnh kèm ghi vào design vẫn **bị chặn** (có test) |
+
+**Không thay đổi:** `deny` (kể cả push, merge, reset --hard, clean, xóa đệ quy, firebase, gcloud, đọc bí mật, sửa settings/hooks/scripts kiểm soát/baseline/approvals/tài nguyên thiết kế), hook file-guard, `defaultMode`, Control Baseline, Quality Gate. Không dùng bypass permissions. Không đổi tiêu chí kiểm thử.
+
+**Kiểm thử đi kèm:** 24 ca mới (tiền tố "P7") ghi vào `scripts/tests/hook-cases.json` bởi chính tập lệnh. Có cả ca phải *cho qua* (copy từ design, `pub get`, build_runner, gen-l10n, debug APK, `git add` mã nguồn, ghi `spikes/`) lẫn ca phải *vẫn chặn/hỏi* (design→design, mv/rm tài nguyên thiết kế, ghi design sau khi copy, `pub upgrade/remove`, release/profile/bare/appbundle, `--debug --release`, `git add --force`, stage keystore, push, `cat .env`, ghi baseline qua shell, sửa settings). Đã chạy thử trên **bản sao sandbox** (từ commit, không đụng tệp thật): 24/24 ca P7 đạt, 130 PASS; 1 FAIL duy nhất là `check-docs` trong sandbox vì thiếu tệp thiết kế chưa commit, không liên quan P7. PO chạy trên repo thật sẽ có kết quả đầy đủ.
+
+**Quy ước làm việc kèm theo:** agent tách lệnh theo mục đích (kiểm tra / sinh mã / build / Git), không gộp nhiều loại vào một lần xin quyền.
+
+**Giới hạn:** hook vẫn là so khớp văn bản, không phải sandbox hệ điều hành (mục 5, P1/P4 mục 9). P7 không làm lớp đó mạnh hơn hay yếu đi. Hành vi `ask`/`allow` trên Claude Code thật chưa kiểm chứng ngoài mô phỏng hook.

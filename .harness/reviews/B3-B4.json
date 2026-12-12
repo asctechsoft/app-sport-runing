@@ -1,0 +1,26 @@
+{
+  "task": "B3-B4",
+  "reviewer": "code-reviewer subagent (AI; read-only, read code but did not run tests)",
+  "verdict": "approve",
+  "blocking": 0,
+  "date": "2026-12-12",
+  "round_1": "changes-requested, 2 blocking: (1) new packages without approval record, (2) no v1->v2 migration test. Resolved: PO accepted video_player and permission_handler in chat and both are listed in technology-stack.md; the migration test already existed (activity_repository_test.dart).",
+  "fixed_after_review": [
+    "pause/resume/stop ignore taps in the wrong state instead of throwing",
+    "save() has an in-flight guard; test for repeated taps added",
+    "index SQL deduplicated into one static definition",
+    "POST_NOTIFICATIONS removed from the manifest (not used yet)"
+  ],
+  "open_items": [
+    "metric_format unit strings (km, mi, km/h, mph, /km) are hard-coded; move to ARB",
+    "stats() total uses distanceM ?? 0; show -- when no activity has distance before it is displayed",
+    "history/map import features/tracking domain and labels; move shared types to core/shared",
+    "first accepted GPS fix becomes the anchor; samples with dtMs <= 0 skip the speed check; needs tests and a decision",
+    "live session is in memory only: no recovery. Do not claim recovery until S-01, S-02, S-06 pass on a real device",
+    "PointFlags.paused is never set",
+    "isShort(totalMs) passes a duration where a monotonic timestamp is expected",
+    "migration test does not assert the idx_activities_started index",
+    "compileSdk = 37 hard-coded (required by permission_handler_android); confirm intended"
+  ],
+  "note": "AI review is not Human Approval. Product Owner approval record is separate."
+}

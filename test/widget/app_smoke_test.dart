@@ -1,3 +1,5 @@
+import 'package:drift/drift.dart' show driftRuntimeOptions;
+import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -5,7 +7,12 @@ import 'package:mocktail/mocktail.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:sport_running/app/app.dart';
 import 'package:sport_running/core/units/unit_preferences.dart';
+import 'package:sport_running/core/platform/clock.dart';
+import 'package:sport_running/core/platform/fake_location_service.dart';
+import 'package:sport_running/core/platform/permission_gateway.dart';
+import 'package:sport_running/data/local/app_database.dart';
 import 'package:sport_running/data/preferences/settings_providers.dart';
+import 'package:sport_running/features/tracking/application/tracking_controller.dart';
 import 'package:sport_running/data/preferences/settings_repository.dart';
 import 'package:sport_running/features/settings/presentation/settings_screen.dart';
 
@@ -13,6 +20,7 @@ class MockSettingsRepository extends Mock implements SettingsRepository {}
 
 void main() {
   late MockSettingsRepository repo;
+  late AppDatabase db;
 
   setUpAll(() {
     registerFallbackValue(ThemeMode.system);
@@ -20,6 +28,9 @@ void main() {
   });
 
   setUp(() {
+    driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
+    db = AppDatabase.forTesting(NativeDatabase.memory());
+    addTearDown(db.close);
     repo = MockSettingsRepository();
     when(() => repo.saveThemeMode(any())).thenAnswer((_) async {});
     when(() => repo.saveLocale(any())).thenAnswer((_) async {});
@@ -36,6 +47,13 @@ void main() {
     return ProviderScope(
       overrides: [
         settingsRepositoryProvider.overrideWithValue(repo),
+        databaseProvider.overrideWithValue(db),
+        autoTickProvider.overrideWithValue(false),
+        clockProvider.overrideWithValue(FakeClock()),
+        locationServiceProvider.overrideWithValue(
+          FakeLocationService(route: const []),
+        ),
+        permissionGatewayProvider.overrideWithValue(FakePermissionGateway()),
         themeModeProvider.overrideWith(() => ThemeModeNotifier(theme)),
         localeProvider.overrideWith(() => LocaleNotifier(locale)),
         unitPreferencesProvider.overrideWith(
@@ -71,6 +89,26 @@ void main() {
   }
 
   group('first launch', () {
+    testWidgets('video that cannot play falls back and buttons keep working', (
+      tester,
+    ) async {
+      await boot(tester, app(onboardingDone: false));
+      // No platform video support in tests: the player never becomes ready, times out, and the
+      // fallback is shown.
+      await tester.pump(const Duration(seconds: 9));
+      await tester.pump();
+      expect(
+        find.byWidgetPredicate(
+          (w) => w is Semantics && w.properties.label == 'Video unavailable',
+        ),
+        findsOneWidget,
+      );
+      expect(find.byIcon(Icons.directions_run), findsOneWidget);
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+      expect(find.text('Your data stays with you'), findsOneWidget);
+    });
+
     testWidgets('shows onboarding page 1 and no home yet', (tester) async {
       await boot(tester, app(onboardingDone: false));
       expect(find.text('Track every move'), findsOneWidget);
@@ -138,23 +176,24 @@ void main() {
   });
 
   group('navigation', () {
-    testWidgets('Run and History tabs show the honest placeholder', (
-      tester,
-    ) async {
-      await boot(tester, app());
-      await tester.tap(find.text('History'));
-      await tester.pumpAndSettle();
-      expect(find.text('Coming soon'), findsOneWidget);
-      await tester.tap(find.text('Run').last);
-      await tester.pumpAndSettle();
-      expect(find.text('Coming soon'), findsOneWidget);
-    });
+    testWidgets(
+      'Run tab shows the setup screen and History tab the empty state',
+      (tester) async {
+        await boot(tester, app());
+        await tester.tap(find.text('History'));
+        await tester.pumpAndSettle();
+        expect(find.text('No activities yet'), findsOneWidget);
+        await tester.tap(find.text('Run').last);
+        await tester.pumpAndSettle();
+        expect(find.text('Start an activity'), findsOneWidget);
+      },
+    );
 
     testWidgets('Start run on Home opens the Run tab', (tester) async {
       await boot(tester, app());
       await tester.tap(find.text('Start run'));
       await tester.pumpAndSettle();
-      expect(find.text('Coming soon'), findsOneWidget);
+      expect(find.text('Start an activity'), findsOneWidget);
     });
 
     testWidgets('Settings tab shows current values and the app version', (

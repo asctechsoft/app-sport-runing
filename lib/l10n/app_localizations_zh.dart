@@ -161,6 +161,199 @@ class AppLocalizationsZh extends AppLocalizations {
 
     return '$dateString';
   }
+
+  @override
+  String get runTitle => '开始活动';
+
+  @override
+  String get typeRun => '跑步';
+
+  @override
+  String get typeWalk => '步行';
+
+  @override
+  String get typeCycle => '骑行';
+
+  @override
+  String get envOutdoor => '室外';
+
+  @override
+  String get envIndoor => '室内';
+
+  @override
+  String get envOutdoorHint => '使用 GPS 测量距离。';
+
+  @override
+  String get envIndoorHint => '不使用 GPS。仅记录时间，距离显示为 --。';
+
+  @override
+  String get permLocationTitle => '需要位置权限';
+
+  @override
+  String get permLocationBody =>
+      '应用打开时，Sport Running 会使用你的位置来测量距离。数据仅保存在你的设备上。';
+
+  @override
+  String get permAllow => '允许位置';
+
+  @override
+  String get permDeniedBody => '位置权限已关闭。没有它就无法测量室外距离。';
+
+  @override
+  String get permBlockedBody => '位置权限已被永久拒绝。请在系统设置中开启。';
+
+  @override
+  String get permOpenSettings => '打开设置';
+
+  @override
+  String get gpsUnavailableBody => '此版本暂不支持 GPS 记录。室内模式可用。';
+
+  @override
+  String get simulatedBanner => '模拟数据 – 不会保存到历史记录';
+
+  @override
+  String get startActivity => '开始';
+
+  @override
+  String get liveTime => '时间';
+
+  @override
+  String get liveDistance => '距离';
+
+  @override
+  String get livePace => '配速';
+
+  @override
+  String get liveSpeed => '速度';
+
+  @override
+  String get statusRecording => '记录中';
+
+  @override
+  String get statusPaused => '已暂停';
+
+  @override
+  String get actionPause => '暂停';
+
+  @override
+  String get actionResume => '继续';
+
+  @override
+  String get actionFinish => '结束';
+
+  @override
+  String get actionDiscard => '放弃';
+
+  @override
+  String get gapNotice => 'GPS 信号曾短暂丢失。计时继续，缺失部分不会被估算。';
+
+  @override
+  String get discardDialogTitle => '放弃此活动？';
+
+  @override
+  String get discardDialogBody => '不会保存任何内容。';
+
+  @override
+  String get keepGoing => '继续';
+
+  @override
+  String get resultTitle => '活动摘要';
+
+  @override
+  String get shortWarningTitle => '活动时间很短';
+
+  @override
+  String get shortWarningBody => '此活动不足 1 分钟，或室外不足 100 米。你仍可保存。';
+
+  @override
+  String get saveActivity => '保存';
+
+  @override
+  String get saveNameHint => '名称（可选）';
+
+  @override
+  String get saveFailedTitle => '无法保存';
+
+  @override
+  String get saveFailedBody => '你的活动仍在，请重试。';
+
+  @override
+  String get retry => '重试';
+
+  @override
+  String get savedSimulated => '模拟活动 – 未保存到历史记录。';
+
+  @override
+  String get savedDone => '活动已保存';
+
+  @override
+  String get done => '完成';
+
+  @override
+  String get totalTime => '总时间';
+
+  @override
+  String get movingTime => '运动时间';
+
+  @override
+  String get pausedTime => '暂停时间';
+
+  @override
+  String get historyEmptyTitle => '还没有活动';
+
+  @override
+  String get historyEmptyBody => '已完成的活动会显示在这里。';
+
+  @override
+  String get historyLoadError => '无法加载历史记录';
+
+  @override
+  String get loadMore => '加载更多';
+
+  @override
+  String get statsCountLabel => '活动';
+
+  @override
+  String get statsDistanceLabel => '距离';
+
+  @override
+  String get statsTimeLabel => '运动时间';
+
+  @override
+  String get detailTitle => '活动详情';
+
+  @override
+  String get editDetails => '编辑名称和备注';
+
+  @override
+  String get fieldName => '名称';
+
+  @override
+  String get fieldNote => '备注';
+
+  @override
+  String get actionCancel => '取消';
+
+  @override
+  String get deleteActivity => '删除';
+
+  @override
+  String get deleteTitle => '删除此活动？';
+
+  @override
+  String get deleteBody => '这将永久删除该活动及其路线，且无法撤销。';
+
+  @override
+  String get homeRecentOpen => '查看详情';
+
+  @override
+  String get mapSimulatedLabel => '路线预览（离线）';
+
+  @override
+  String get noRoutePoints => '没有记录路线';
+
+  @override
+  String get onboardingVideoFallback => '视频不可用';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).
