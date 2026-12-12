@@ -1,0 +1,69 @@
+{
+  "@@locale": "en",
+  "appTitle": "Sport Running",
+  "tabHome": "Home",
+  "tabRun": "Run",
+  "tabHistory": "History",
+  "tabSettings": "Settings",
+  "homeToday": "Today",
+  "homeReadyTitle": "Ready to run?",
+  "homeReadySubtitle": "Record your journey",
+  "homeStartRun": "Start run",
+  "homeRecentTitle": "Latest run",
+  "homeRecentEmptyTitle": "No runs yet",
+  "homeRecentEmptyBody": "Start your first run.",
+  "comingSoonTitle": "Coming soon",
+  "comingSoonBody": "This feature is not available in this build yet.",
+  "settingsTitle": "Settings",
+  "settingsLanguage": "Language",
+  "settingsUnits": "Units",
+  "settingsTheme": "Appearance",
+  "settingsReplayIntro": "Replay introduction",
+  "settingsVersion": "Version {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "themeSystem": "System default",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "languageSystem": "Device language",
+  "languageSearchHint": "Search language",
+  "languageNoResults": "No matching language",
+  "languageApply": "Apply",
+  "unitsDistance": "Distance",
+  "unitsWeight": "Weight",
+  "unitsHeight": "Height",
+  "unitKm": "Kilometers (km)",
+  "unitMi": "Miles (mi)",
+  "unitKg": "Kilograms (kg)",
+  "unitLb": "Pounds (lb)",
+  "unitCm": "Centimeters (cm)",
+  "unitFtIn": "Feet and inches (ft, in)",
+  "unitsNote": "Changing units does not change saved data.",
+  "unitsSave": "Save changes",
+  "onboardingNext": "Continue",
+  "onboardingSkip": "Skip",
+  "onboardingStart": "Get started",
+  "onboarding1Title": "Track every move",
+  "onboarding1Body": "Record running, walking and cycling with one tap.",
+  "onboarding2Title": "Your data stays with you",
+  "onboarding2Body": "Activities are saved on your device and work without internet.",
+  "onboarding3Title": "Ready when you are",
+  "onboarding3Body": "No account needed. Start your first activity now.",
+  "homeDateHeading": "{date}",
+  "@homeDateHeading": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "MMMMEEEEd"
+      }
+    }
+  },
+  "@appTitle": {
+    "description": "Application display name (temporary)"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "task": "B0-B2",
+  "reviewer": "code-reviewer subagent (AI; read-only, read code but did not run tests)",
+  "verdict": "approve",
+  "blocking": 0,
+  "date": "2026-12-12",
+  "fixed_after_review": [
+    "units subtitle localized via ARB (was enum names)",
+    "logo semantic label from l10n",
+    "Home start button uses theme tokens (no Colors.white)",
+    "date heading no longer force-uppercased",
+    "bootstrap reads each setting independently",
+    "GoRouter disposed with provider"
+  ],
+  "open_items": [
+    "save failure on settings/onboarding rolls back and logs but shows no user message (add with Error-state spec)",
+    "dependency_rules_test regex is weak",
+    "7 languages AI-translated, Pending Language Review",
+    "logo asset not yet copied by PO; onboarding videos not wired",
+    "release build still signed with debug key",
+    "Dark theme tokens are an unapproved proposal"
+  ],
+  "note": "AI review is not Human Approval. Product Owner approval record is separate."
+}

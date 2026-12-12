@@ -2,7 +2,7 @@
 
 | Mục | Giá trị |
 |---|---|
-| Phiên bản | **V0.1** – Draft; mọi lựa chọn ngoài mục 1 là **Proposed** |
+| Phiên bản | **V0.2** (Batch 0, mục 7) – Draft; mọi lựa chọn ngoài mục 1 là **Proposed** |
 | Ngày đánh giá | 2026-12-11 |
 | Nguồn dữ liệu thư viện | API công khai của pub.dev (phiên bản mới nhất, ngày phát hành, giấy phép theo nhãn `license:` của pub.dev, publisher, điểm pub, lượt tải 30 ngày). **Chưa chạy `pub get`**, nên chưa có kết quả giải quyết phụ thuộc |
 | Môi trường máy hiện tại | Flutter 3.50.0 (stable, 2026-11-09), Dart 3.14.0, JDK 17.0.12, Android SDK platforms 36, 36.1, 37.0 (đọc từ máy) |
@@ -74,7 +74,8 @@ Cột **Đề xuất**: thư viện dùng ở giai đoạn nào hoặc lý do lo
 | `drift` | 2.36.0 | 2026-12-09 | mit | simonbinder.eu | 160 | 2,162,514 | SQLite ORM | Ưu tiên chọn: quan hệ, migration, truy vấn phản ứng | GĐ1 |
 | `drift_flutter` | 0.3.1 | 2026-07-11 | mit | simonbinder.eu | 160 | 669,548 | Mở DB trên Flutter | Đi kèm drift | GĐ1 |
 | `drift_dev` | 2.36.0 | 2026-12-09 | mit | simonbinder.eu | 130 | 1,658,981 | Sinh mã drift | Dev dependency | GĐ1 |
-| `sqlite3_flutter_libs` | 0.6.0+eol | 2026-02-15 | mit | simonbinder.eu | 150 | 650,574 | Thư viện SQLite gốc (cách cũ) | Phiên bản 0.6.0+eol: đã hết vòng đời; drift_flutter thay thế | Không dùng |
+| `sqlite3_flutter_libs` | 0.6.0+eol | 2026-02-15 | mit | simonbinder.eu | 150 | 650,574 | Thư viện SQLite gốc (cách cũ) | Phiên bản 0.6.0+eol: **không còn làm gì** (README gói); không phụ thuộc trực tiếp. Có mặt như **phụ thuộc gián tiếp tương thích** do `drift_flutter` 0.3.1 khai báo (V0.2, Batch 0) | Không dùng trực tiếp; chấp nhận gián tiếp |
+| `sqlcipher_flutter_libs` | 0.7.0+eol | – | – | simonbinder.eu | – | – | Thư viện SQLCipher (cách cũ) | README gói: từ 0.7.0 "no longer does anything"; gián tiếp qua `drift_flutter`. SQLite do `package:sqlite3` 3.x cung cấp bằng build hook. **Không** dùng mã hóa CSDL ở GĐ1 | Gián tiếp, không dùng |
 | `sqflite` | 2.4.6 | 2026-11-10 | bsd-2-clause | tekartik.com | 160 | 4,473,724 | SQLite thô (so sánh) | Không có sinh mã/migration tiện | Không chọn |
 | `isar` | 3.1.0+1 | 2023-04-25 | apache-2.0 | isar.dev | 130 | 4,654 | NoSQL (so sánh) | Bản gốc ngừng từ 2023-04 | Không chọn |
 | `isar_community` | 3.4.1 | 2026-10-13 | apache-2.0 | isar-community.dev | 140 | 116,764 | Nhánh cộng đồng của Isar | Phụ thuộc cộng đồng nhỏ | Không chọn |
@@ -157,4 +158,13 @@ Cột **Đề xuất**: thư viện dùng ở giai đoạn nào hoặc lý do lo
 Tất cả gói đề xuất dùng giấy phép cho phép (MIT, BSD-3-Clause, Apache-2.0) theo nhãn pub.dev; **một ngoại lệ bị loại**: `flutter_map_tile_caching` (GPL-3.0). Dịch vụ đám mây có chi phí riêng: xem `cost-estimation.md`. Pháp lý giấy phép thư viện phụ thuộc không được rà soát ở đây (cần kiểm tra khi chạy `pub get`).
 
 ---
-*Hết Technology Stack V0.1.*
+## 7. Cập nhật V0.2 (sau Batch 0, PO chấp nhận 2026-12-12)
+| Mục | Nội dung |
+|---|---|
+| `material_ui` ^1.1.0 | **Được chấp nhận.** Flutter 3.50 đánh dấu `package:flutter/material.dart` là deprecated (sau v3.47) và template `flutter create` dùng `material_ui`. Mọi import Material trong `lib/` dùng `package:material_ui/material_ui.dart`; delegate dùng `GlobalMaterialLocalizations.delegates` từ gói này. Cupertino chưa dùng (`cupertino_ui` không thêm) |
+| `sqlite3_flutter_libs`, `sqlcipher_flutter_libs` | Phụ thuộc gián tiếp của `drift_flutter` 0.3.1. Đối chiếu README hai gói trong pub cache: từ 0.6.0/0.7.0 không còn làm gì, tồn tại để tương thích. Không ép loại bỏ; không đổi kiến trúc CSDL. Theo dõi: khi `drift_flutter` bỏ phụ thuộc này thì cập nhật |
+| Gói đã cài ở Batch 0 | `flutter_riverpod` 3.5.0, `go_router` 18.2.0, `drift` 2.36.0, `drift_flutter` 0.3.1, `intl` 0.20.3, `flutter_localizations` (SDK), dev: `drift_dev`, `build_runner`, `mocktail` |
+| Ghi chú | Phiên bản chính xác lấy từ `pubspec.lock`, không từ bảng trên |
+
+---
+*Hết Technology Stack V0.2.*
