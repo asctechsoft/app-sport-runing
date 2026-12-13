@@ -113,5 +113,10 @@
   "mapSimulatedLabel": "Aperçu du parcours (hors ligne)",
   "noRoutePoints": "Aucun parcours enregistré",
   "onboardingVideoFallback": "Vidéo indisponible",
-  "countdownGetReady": "Préparez-vous"
+  "countdownGetReady": "Préparez-vous",
+  "settingsPrivacy": "Confidentialité",
+  "privacyLocalOnly": "Vos activités, parcours et réglages sont enregistrés uniquement sur cet appareil.",
+  "privacyPrivateDefault": "Les activités sont privées par défaut. Rien n'est partagé.",
+  "privacyNoAnalytics": "Cette version n'envoie aucune donnée d'analyse, de position ou de santé.",
+  "privacyMoreLater": "D'autres options de confidentialité seront ajoutées dans une version ultérieure."
 }

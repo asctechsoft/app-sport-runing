@@ -113,5 +113,10 @@
   "mapSimulatedLabel": "Prévia do percurso (offline)",
   "noRoutePoints": "Nenhum percurso registrado",
   "onboardingVideoFallback": "Vídeo indisponível",
-  "countdownGetReady": "Prepare-se"
+  "countdownGetReady": "Prepare-se",
+  "settingsPrivacy": "Privacidade",
+  "privacyLocalOnly": "Suas atividades, percursos e configurações ficam salvos apenas neste dispositivo.",
+  "privacyPrivateDefault": "As atividades são privadas por padrão. Nada é compartilhado.",
+  "privacyNoAnalytics": "Esta versão não envia dados de análise, localização ou saúde para lugar nenhum.",
+  "privacyMoreLater": "Mais opções de privacidade serão adicionadas em uma versão futura."
 }

@@ -69,6 +69,12 @@ class SettingsScreen extends ConsumerWidget {
             onTap: () => context.push('/settings/theme'),
           ),
           ListTile(
+            leading: const Icon(Icons.privacy_tip_outlined),
+            title: Text(l10n.settingsPrivacy),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/settings/privacy'),
+          ),
+          ListTile(
             leading: const Icon(Icons.slideshow),
             title: Text(l10n.settingsReplayIntro),
             trailing: const Icon(Icons.chevron_right),

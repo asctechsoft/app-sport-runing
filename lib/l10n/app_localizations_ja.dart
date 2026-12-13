@@ -357,4 +357,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get countdownGetReady => '準備して';
+
+  @override
+  String get settingsPrivacy => 'プライバシー';
+
+  @override
+  String get privacyLocalOnly => 'アクティビティ、ルート、設定はこの端末にのみ保存されます。';
+
+  @override
+  String get privacyPrivateDefault => 'アクティビティは初期設定で非公開です。何も共有されません。';
+
+  @override
+  String get privacyNoAnalytics => 'このバージョンは、分析・位置情報・健康データをどこにも送信しません。';
+
+  @override
+  String get privacyMoreLater => 'その他のプライバシー設定は今後のバージョンで追加されます。';
 }

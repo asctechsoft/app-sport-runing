@@ -357,6 +357,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get countdownGetReady => '准备';
+
+  @override
+  String get settingsPrivacy => '隐私';
+
+  @override
+  String get privacyLocalOnly => '你的活动、路线和设置仅保存在此设备上。';
+
+  @override
+  String get privacyPrivateDefault => '活动默认为私密。不会分享任何内容。';
+
+  @override
+  String get privacyNoAnalytics => '此版本不会向任何地方发送分析、位置或健康数据。';
+
+  @override
+  String get privacyMoreLater => '更多隐私选项将在后续版本中添加。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).

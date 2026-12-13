@@ -369,6 +369,25 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get countdownGetReady => 'Prepare-se';
+
+  @override
+  String get settingsPrivacy => 'Privacidade';
+
+  @override
+  String get privacyLocalOnly =>
+      'Suas atividades, percursos e configurações ficam salvos apenas neste dispositivo.';
+
+  @override
+  String get privacyPrivateDefault =>
+      'As atividades são privadas por padrão. Nada é compartilhado.';
+
+  @override
+  String get privacyNoAnalytics =>
+      'Esta versão não envia dados de análise, localização ou saúde para lugar nenhum.';
+
+  @override
+  String get privacyMoreLater =>
+      'Mais opções de privacidade serão adicionadas em uma versão futura.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

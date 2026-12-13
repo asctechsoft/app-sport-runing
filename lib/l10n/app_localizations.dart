@@ -791,6 +791,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get ready'**
   String get countdownGetReady;
+
+  /// No description provided for @settingsPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get settingsPrivacy;
+
+  /// No description provided for @privacyLocalOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Your activities, routes and settings are stored on this device only.'**
+  String get privacyLocalOnly;
+
+  /// No description provided for @privacyPrivateDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Activities are private by default. Nothing is shared.'**
+  String get privacyPrivateDefault;
+
+  /// No description provided for @privacyNoAnalytics.
+  ///
+  /// In en, this message translates to:
+  /// **'This version does not send analytics, location or health data anywhere.'**
+  String get privacyNoAnalytics;
+
+  /// No description provided for @privacyMoreLater.
+  ///
+  /// In en, this message translates to:
+  /// **'More privacy options will be added in a later version.'**
+  String get privacyMoreLater;
 }
 
 class _AppLocalizationsDelegate

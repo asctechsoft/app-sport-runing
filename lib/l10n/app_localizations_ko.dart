@@ -359,4 +359,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get countdownGetReady => '준비하세요';
+
+  @override
+  String get settingsPrivacy => '개인정보';
+
+  @override
+  String get privacyLocalOnly => '활동, 경로, 설정은 이 기기에만 저장됩니다.';
+
+  @override
+  String get privacyPrivateDefault => '활동은 기본적으로 비공개입니다. 공유되는 것은 없습니다.';
+
+  @override
+  String get privacyNoAnalytics => '이 버전은 분석, 위치, 건강 데이터를 어디로도 전송하지 않습니다.';
+
+  @override
+  String get privacyMoreLater => '추가 개인정보 옵션은 이후 버전에서 제공됩니다.';
 }

@@ -367,4 +367,23 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get countdownGetReady => 'Get ready';
+
+  @override
+  String get settingsPrivacy => 'Privacy';
+
+  @override
+  String get privacyLocalOnly =>
+      'Your activities, routes and settings are stored on this device only.';
+
+  @override
+  String get privacyPrivateDefault =>
+      'Activities are private by default. Nothing is shared.';
+
+  @override
+  String get privacyNoAnalytics =>
+      'This version does not send analytics, location or health data anywhere.';
+
+  @override
+  String get privacyMoreLater =>
+      'More privacy options will be added in a later version.';
 }

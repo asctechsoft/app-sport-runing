@@ -661,7 +661,8 @@ Trạng thái do agent báo, chưa phải duyệt của PO. Kiểm chứng thi�
 | B2-T02 | Partial | Trình phát 3 video + dự phòng đã làm; chờ PO chép 3 tệp video vào `assets/videos/` |
 | B2-T03, T05 | Completed | |
 | B2-T04 | Partial | Quyền vị trí khi dùng ứng dụng; thông báo chưa xin; quyền nền chờ Spike |
-| B2-T06, T07 | Blocked | Chờ quyết định PO (RE-20, mô hình đồng ý) |
+| B2-T06 | Blocked | Chờ PO duyệt RE-20 (đề xuất gộp đã gửi trong báo cáo) |
+| B2-T07 | Partial | Có khung "Quyền riêng tư" nêu sự thật của bản này; mô hình đồng ý, xóa dữ liệu, analytics chờ PO |
 | B3-T01, T02, T03, T05 | Completed | Không calo; chưa có `session_log` (chờ S-06) |
 | B3-T04 | Partial | Có màn chọn loại + quyền + đếm ngược 3-2-1 (hủy được); chưa có chỉ báo "GPS đã định vị" (cần GPS thật, chờ B3-T09) |
 | B3-T06 | Partial | Trừu tượng + bản đồ lược đồ ngoại tuyến; Google Maps chờ PO |

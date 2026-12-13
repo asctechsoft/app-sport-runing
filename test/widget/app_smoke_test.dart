@@ -220,6 +220,20 @@ void main() {
   });
 
   group('settings', () {
+    testWidgets('Privacy summary states facts and makes no compliance claim', (
+      tester,
+    ) async {
+      await boot(tester, app());
+      await openSettings(tester);
+      await tester.tap(find.text('Privacy'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('stored on this device only'), findsOneWidget);
+      expect(find.textContaining('private by default'), findsOneWidget);
+      expect(find.textContaining('does not send analytics'), findsOneWidget);
+      expect(find.textContaining('complian'), findsNothing);
+      expect(find.textContaining('GDPR'), findsNothing);
+    });
+
     testWidgets('selecting Dark applies and persists the theme mode', (
       tester,
     ) async {

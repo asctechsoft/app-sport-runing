@@ -371,4 +371,23 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get countdownGetReady => 'Préparez-vous';
+
+  @override
+  String get settingsPrivacy => 'Confidentialité';
+
+  @override
+  String get privacyLocalOnly =>
+      'Vos activités, parcours et réglages sont enregistrés uniquement sur cet appareil.';
+
+  @override
+  String get privacyPrivateDefault =>
+      'Les activités sont privées par défaut. Rien n\'est partagé.';
+
+  @override
+  String get privacyNoAnalytics =>
+      'Cette version n\'envoie aucune donnée d\'analyse, de position ou de santé.';
+
+  @override
+  String get privacyMoreLater =>
+      'D\'autres options de confidentialité seront ajoutées dans une version ultérieure.';
 }

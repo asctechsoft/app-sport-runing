@@ -113,5 +113,10 @@
   "mapSimulatedLabel": "ルートのプレビュー（オフライン）",
   "noRoutePoints": "ルートは記録されていません",
   "onboardingVideoFallback": "動画を再生できません",
-  "countdownGetReady": "準備して"
+  "countdownGetReady": "準備して",
+  "settingsPrivacy": "プライバシー",
+  "privacyLocalOnly": "アクティビティ、ルート、設定はこの端末にのみ保存されます。",
+  "privacyPrivateDefault": "アクティビティは初期設定で非公開です。何も共有されません。",
+  "privacyNoAnalytics": "このバージョンは、分析・位置情報・健康データをどこにも送信しません。",
+  "privacyMoreLater": "その他のプライバシー設定は今後のバージョンで追加されます。"
 }

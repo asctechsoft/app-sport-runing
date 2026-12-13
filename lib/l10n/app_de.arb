@@ -113,5 +113,10 @@
   "mapSimulatedLabel": "Routenvorschau (offline)",
   "noRoutePoints": "Keine Route aufgezeichnet",
   "onboardingVideoFallback": "Video nicht verfügbar",
-  "countdownGetReady": "Mach dich bereit"
+  "countdownGetReady": "Mach dich bereit",
+  "settingsPrivacy": "Datenschutz",
+  "privacyLocalOnly": "Deine Aktivitäten, Routen und Einstellungen werden nur auf diesem Gerät gespeichert.",
+  "privacyPrivateDefault": "Aktivitäten sind standardmäßig privat. Es wird nichts geteilt.",
+  "privacyNoAnalytics": "Diese Version sendet keine Analyse-, Standort- oder Gesundheitsdaten irgendwohin.",
+  "privacyMoreLater": "Weitere Datenschutzoptionen folgen in einer späteren Version."
 }

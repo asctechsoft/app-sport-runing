@@ -372,4 +372,23 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get countdownGetReady => 'Mach dich bereit';
+
+  @override
+  String get settingsPrivacy => 'Datenschutz';
+
+  @override
+  String get privacyLocalOnly =>
+      'Deine Aktivitäten, Routen und Einstellungen werden nur auf diesem Gerät gespeichert.';
+
+  @override
+  String get privacyPrivateDefault =>
+      'Aktivitäten sind standardmäßig privat. Es wird nichts geteilt.';
+
+  @override
+  String get privacyNoAnalytics =>
+      'Diese Version sendet keine Analyse-, Standort- oder Gesundheitsdaten irgendwohin.';
+
+  @override
+  String get privacyMoreLater =>
+      'Weitere Datenschutzoptionen folgen in einer späteren Version.';
 }

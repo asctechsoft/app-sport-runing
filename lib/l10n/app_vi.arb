@@ -112,5 +112,10 @@
   "mapSimulatedLabel": "Xem trước lộ trình (ngoại tuyến)",
   "noRoutePoints": "Không có lộ trình được ghi",
   "onboardingVideoFallback": "Không phát được video",
-  "countdownGetReady": "Chuẩn bị"
+  "countdownGetReady": "Chuẩn bị",
+  "settingsPrivacy": "Quyền riêng tư",
+  "privacyLocalOnly": "Hoạt động, lộ trình và cài đặt của bạn chỉ được lưu trên thiết bị này.",
+  "privacyPrivateDefault": "Hoạt động mặc định ở chế độ riêng tư. Không có gì được chia sẻ.",
+  "privacyNoAnalytics": "Phiên bản này không gửi dữ liệu phân tích, vị trí hay sức khỏe đi đâu cả.",
+  "privacyMoreLater": "Các tùy chọn quyền riêng tư khác sẽ được bổ sung ở phiên bản sau."
 }

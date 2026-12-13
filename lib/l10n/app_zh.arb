@@ -113,5 +113,10 @@
   "mapSimulatedLabel": "路线预览（离线）",
   "noRoutePoints": "没有记录路线",
   "onboardingVideoFallback": "视频不可用",
-  "countdownGetReady": "准备"
+  "countdownGetReady": "准备",
+  "settingsPrivacy": "隐私",
+  "privacyLocalOnly": "你的活动、路线和设置仅保存在此设备上。",
+  "privacyPrivateDefault": "活动默认为私密。不会分享任何内容。",
+  "privacyNoAnalytics": "此版本不会向任何地方发送分析、位置或健康数据。",
+  "privacyMoreLater": "更多隐私选项将在后续版本中添加。"
 }

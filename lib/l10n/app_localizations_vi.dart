@@ -368,4 +368,23 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get countdownGetReady => 'Chuẩn bị';
+
+  @override
+  String get settingsPrivacy => 'Quyền riêng tư';
+
+  @override
+  String get privacyLocalOnly =>
+      'Hoạt động, lộ trình và cài đặt của bạn chỉ được lưu trên thiết bị này.';
+
+  @override
+  String get privacyPrivateDefault =>
+      'Hoạt động mặc định ở chế độ riêng tư. Không có gì được chia sẻ.';
+
+  @override
+  String get privacyNoAnalytics =>
+      'Phiên bản này không gửi dữ liệu phân tích, vị trí hay sức khỏe đi đâu cả.';
+
+  @override
+  String get privacyMoreLater =>
+      'Các tùy chọn quyền riêng tư khác sẽ được bổ sung ở phiên bản sau.';
 }

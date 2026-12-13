@@ -113,5 +113,10 @@
   "mapSimulatedLabel": "경로 미리보기(오프라인)",
   "noRoutePoints": "기록된 경로 없음",
   "onboardingVideoFallback": "동영상을 재생할 수 없습니다",
-  "countdownGetReady": "준비하세요"
+  "countdownGetReady": "준비하세요",
+  "settingsPrivacy": "개인정보",
+  "privacyLocalOnly": "활동, 경로, 설정은 이 기기에만 저장됩니다.",
+  "privacyPrivateDefault": "활동은 기본적으로 비공개입니다. 공유되는 것은 없습니다.",
+  "privacyNoAnalytics": "이 버전은 분석, 위치, 건강 데이터를 어디로도 전송하지 않습니다.",
+  "privacyMoreLater": "추가 개인정보 옵션은 이후 버전에서 제공됩니다."
 }
