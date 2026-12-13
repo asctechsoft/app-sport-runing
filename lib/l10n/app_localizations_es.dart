@@ -385,9 +385,68 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get privacyNoAnalytics =>
-      'Esta versión no envía datos de analítica, ubicación ni salud a ningún sitio.';
+      'Esta versión no tiene analítica y no sube tus actividades, rutas ni información personal. Si el mapa de Google está activado, carga los mosaicos del mapa desde Google.';
 
   @override
   String get privacyMoreLater =>
       'Se añadirán más opciones de privacidad en una versión posterior.';
+
+  @override
+  String get settingsPersonal => 'Información personal';
+
+  @override
+  String get personalIntro =>
+      'Opcional. Solo se usa para estimar valores más adelante y se guarda en este dispositivo. Puedes omitirlo y añadirlo cuando quieras.';
+
+  @override
+  String get personalWeight => 'Peso';
+
+  @override
+  String get personalHeight => 'Altura';
+
+  @override
+  String get personalFeet => 'Pies';
+
+  @override
+  String get personalInches => 'Pulgadas';
+
+  @override
+  String personalRangeHint(String min, String max, String unit) {
+    return 'Permitido: $min–$max $unit';
+  }
+
+  @override
+  String get personalOutOfRange => 'Este valor está fuera del rango permitido.';
+
+  @override
+  String get personalHeightUnusual =>
+      'Esta altura es inusual. Compruébala; aún puedes guardar.';
+
+  @override
+  String get personalSaved => 'Guardado';
+
+  @override
+  String get settingsDeleteData => 'Eliminar todos mis datos';
+
+  @override
+  String get deleteDataIntro =>
+      'Esto elimina de forma permanente todas las actividades y rutas guardadas, tu información personal y tus ajustes de este dispositivo. No se puede deshacer.';
+
+  @override
+  String get deleteDataButton => 'Eliminar todo';
+
+  @override
+  String get deleteDataConfirmTitle => '¿Eliminar todos los datos?';
+
+  @override
+  String get deleteDataConfirmBody =>
+      'Todo lo de este dispositivo se borrará y la app volverá a su estado inicial.';
+
+  @override
+  String get deleteDataBusy =>
+      'Termina o descarta primero la actividad actual.';
+
+  @override
+  String get deleteDataFailed =>
+      'No se pudo eliminar. No se cambió nada. Inténtalo de nuevo.';
 }

@@ -382,9 +382,68 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get privacyNoAnalytics =>
-      'Phiên bản này không gửi dữ liệu phân tích, vị trí hay sức khỏe đi đâu cả.';
+      'Phiên bản này không có phân tích dữ liệu và không tải hoạt động, lộ trình hay thông tin cá nhân của bạn lên. Nếu bật bản đồ Google, ứng dụng sẽ tải ô bản đồ từ Google.';
 
   @override
   String get privacyMoreLater =>
       'Các tùy chọn quyền riêng tư khác sẽ được bổ sung ở phiên bản sau.';
+
+  @override
+  String get settingsPersonal => 'Thông tin cá nhân';
+
+  @override
+  String get personalIntro =>
+      'Không bắt buộc. Chỉ dùng để ước tính chỉ số sau này và được lưu trên thiết bị. Bạn có thể bỏ qua và bổ sung bất cứ lúc nào.';
+
+  @override
+  String get personalWeight => 'Cân nặng';
+
+  @override
+  String get personalHeight => 'Chiều cao';
+
+  @override
+  String get personalFeet => 'Feet';
+
+  @override
+  String get personalInches => 'Inch';
+
+  @override
+  String personalRangeHint(String min, String max, String unit) {
+    return 'Cho phép: $min–$max $unit';
+  }
+
+  @override
+  String get personalOutOfRange => 'Giá trị này nằm ngoài khoảng cho phép.';
+
+  @override
+  String get personalHeightUnusual =>
+      'Chiều cao này khác thường. Hãy kiểm tra lại; bạn vẫn có thể lưu.';
+
+  @override
+  String get personalSaved => 'Đã lưu';
+
+  @override
+  String get settingsDeleteData => 'Xóa toàn bộ dữ liệu của tôi';
+
+  @override
+  String get deleteDataIntro =>
+      'Thao tác này xóa vĩnh viễn mọi hoạt động và lộ trình đã lưu, thông tin cá nhân và cài đặt khỏi thiết bị này. Không thể hoàn tác.';
+
+  @override
+  String get deleteDataButton => 'Xóa tất cả';
+
+  @override
+  String get deleteDataConfirmTitle => 'Xóa toàn bộ dữ liệu?';
+
+  @override
+  String get deleteDataConfirmBody =>
+      'Mọi thứ trên thiết bị này sẽ bị xóa và ứng dụng trở về trạng thái ban đầu.';
+
+  @override
+  String get deleteDataBusy =>
+      'Hãy kết thúc hoặc hủy hoạt động hiện tại trước.';
+
+  @override
+  String get deleteDataFailed =>
+      'Không xóa được. Chưa có gì bị thay đổi. Vui lòng thử lại.';
 }

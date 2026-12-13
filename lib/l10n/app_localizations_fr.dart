@@ -385,9 +385,69 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get privacyNoAnalytics =>
-      'Cette version n\'envoie aucune donnée d\'analyse, de position ou de santé.';
+      'Cette version n\'a aucune analyse et ne transmet pas vos activités, parcours ni informations personnelles. Si la carte Google est activée, elle charge les tuiles de carte depuis Google.';
 
   @override
   String get privacyMoreLater =>
       'D\'autres options de confidentialité seront ajoutées dans une version ultérieure.';
+
+  @override
+  String get settingsPersonal => 'Informations personnelles';
+
+  @override
+  String get personalIntro =>
+      'Facultatif. Utilisé uniquement pour estimer des valeurs plus tard et conservé sur cet appareil. Vous pouvez l\'ignorer et l\'ajouter quand vous voulez.';
+
+  @override
+  String get personalWeight => 'Poids';
+
+  @override
+  String get personalHeight => 'Taille';
+
+  @override
+  String get personalFeet => 'Pieds';
+
+  @override
+  String get personalInches => 'Pouces';
+
+  @override
+  String personalRangeHint(String min, String max, String unit) {
+    return 'Autorisé : $min–$max $unit';
+  }
+
+  @override
+  String get personalOutOfRange =>
+      'Cette valeur est hors de la plage autorisée.';
+
+  @override
+  String get personalHeightUnusual =>
+      'Cette taille est inhabituelle. Vérifiez-la ; vous pouvez quand même enregistrer.';
+
+  @override
+  String get personalSaved => 'Enregistré';
+
+  @override
+  String get settingsDeleteData => 'Supprimer toutes mes données';
+
+  @override
+  String get deleteDataIntro =>
+      'Cela supprime définitivement toutes les activités et parcours enregistrés, vos informations personnelles et vos réglages de cet appareil. Action irréversible.';
+
+  @override
+  String get deleteDataButton => 'Tout supprimer';
+
+  @override
+  String get deleteDataConfirmTitle => 'Supprimer toutes les données ?';
+
+  @override
+  String get deleteDataConfirmBody =>
+      'Tout ce qui se trouve sur cet appareil sera effacé et l\'app reviendra à son état initial.';
+
+  @override
+  String get deleteDataBusy =>
+      'Terminez ou abandonnez d\'abord l\'activité en cours.';
+
+  @override
+  String get deleteDataFailed =>
+      'Suppression impossible. Rien n\'a été modifié. Réessayez.';
 }

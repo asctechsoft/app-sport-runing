@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/tracking/domain/tracking_types.dart';
 import '../../l10n/app_localizations.dart';
+import 'google_route_view.dart';
 
 /// What a map needs to draw: route segments (a gap starts a new segment, so no line is drawn
 /// across missing data) and the latest position.
@@ -34,16 +35,23 @@ class MapViewData {
 }
 
 /// Map abstraction (ADR-010). Screens ask for a map through [mapViewBuilderProvider] and never
-/// touch a map SDK. The offline schematic view below is the only implementation for now: a
-/// Google Maps one needs the package, API key and terms approved by the Product Owner first.
+/// touch a map SDK. The offline schematic view below is the default; Google Maps is a temporary
+/// opt-in (PO decision 2026-12-13). Terms and SKU still need PO verification before release.
 typedef MapViewBuilder = Widget Function(
   BuildContext context,
   MapViewData data,
 );
 
+/// Turn the Google map on with `--dart-define=GOOGLE_MAPS=true` AND a key in
+/// android/local.properties (MAPS_API_KEY). Off by default (offline view), including in tests.
+/// Dart cannot see the key: pass the flag only for builds that have one, or the map is blank.
+const bool googleMapsEnabled = bool.fromEnvironment('GOOGLE_MAPS');
+
 final mapViewBuilderProvider = Provider<MapViewBuilder>(
   (ref) =>
-      (context, data) => SchematicRouteView(data: data),
+      (context, data) => googleMapsEnabled
+      ? GoogleRouteView(data: data)
+      : SchematicRouteView(data: data),
 );
 
 /// Draws the route on a plain background. Needs no network and no API key.

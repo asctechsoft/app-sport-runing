@@ -386,9 +386,69 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacyNoAnalytics =>
-      'Diese Version sendet keine Analyse-, Standort- oder Gesundheitsdaten irgendwohin.';
+      'Diese Version hat keine Analyse und lädt deine Aktivitäten, Routen oder persönlichen Angaben nicht hoch. Ist die Google-Karte aktiviert, lädt sie Kartenkacheln von Google.';
 
   @override
   String get privacyMoreLater =>
       'Weitere Datenschutzoptionen folgen in einer späteren Version.';
+
+  @override
+  String get settingsPersonal => 'Persönliche Angaben';
+
+  @override
+  String get personalIntro =>
+      'Optional. Wird nur später für Schätzwerte genutzt und bleibt auf diesem Gerät. Du kannst es überspringen und jederzeit nachtragen.';
+
+  @override
+  String get personalWeight => 'Gewicht';
+
+  @override
+  String get personalHeight => 'Größe';
+
+  @override
+  String get personalFeet => 'Fuß';
+
+  @override
+  String get personalInches => 'Zoll';
+
+  @override
+  String personalRangeHint(String min, String max, String unit) {
+    return 'Erlaubt: $min–$max $unit';
+  }
+
+  @override
+  String get personalOutOfRange =>
+      'Dieser Wert liegt außerhalb des erlaubten Bereichs.';
+
+  @override
+  String get personalHeightUnusual =>
+      'Diese Größe ist ungewöhnlich. Bitte prüfe sie; du kannst trotzdem speichern.';
+
+  @override
+  String get personalSaved => 'Gespeichert';
+
+  @override
+  String get settingsDeleteData => 'Alle meine Daten löschen';
+
+  @override
+  String get deleteDataIntro =>
+      'Dadurch werden alle gespeicherten Aktivitäten und Routen, deine persönlichen Angaben und deine Einstellungen endgültig von diesem Gerät gelöscht. Das kann nicht rückgängig gemacht werden.';
+
+  @override
+  String get deleteDataButton => 'Alles löschen';
+
+  @override
+  String get deleteDataConfirmTitle => 'Alle Daten löschen?';
+
+  @override
+  String get deleteDataConfirmBody =>
+      'Alles auf diesem Gerät wird gelöscht und die App kehrt in den Ausgangszustand zurück.';
+
+  @override
+  String get deleteDataBusy =>
+      'Beende oder verwirf zuerst die aktuelle Aktivität.';
+
+  @override
+  String get deleteDataFailed =>
+      'Löschen fehlgeschlagen. Es wurde nichts geändert. Bitte versuche es erneut.';
 }

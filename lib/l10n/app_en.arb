@@ -134,6 +134,36 @@
   "settingsPrivacy": "Privacy",
   "privacyLocalOnly": "Your activities, routes and settings are stored on this device only.",
   "privacyPrivateDefault": "Activities are private by default. Nothing is shared.",
-  "privacyNoAnalytics": "This version does not send analytics, location or health data anywhere.",
-  "privacyMoreLater": "More privacy options will be added in a later version."
+  "privacyNoAnalytics": "This version has no analytics and does not upload your activities, routes or personal information. If the Google map is turned on, it loads map tiles from Google.",
+  "privacyMoreLater": "More privacy options will be added in a later version.",
+  "settingsPersonal": "Personal information",
+  "personalIntro": "Optional. Used only to estimate values later and kept on this device. You can skip it and add it any time.",
+  "personalWeight": "Weight",
+  "personalHeight": "Height",
+  "personalFeet": "Feet",
+  "personalInches": "Inches",
+  "personalRangeHint": "Allowed: {min}–{max} {unit}",
+  "personalOutOfRange": "This value is outside the allowed range.",
+  "personalHeightUnusual": "This height is unusual. Please check it; you can still save.",
+  "personalSaved": "Saved",
+  "@personalRangeHint": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsDeleteData": "Delete all my data",
+  "deleteDataIntro": "This permanently removes every saved activity and route, your personal information and your settings from this device. It cannot be undone.",
+  "deleteDataButton": "Delete everything",
+  "deleteDataConfirmTitle": "Delete all data?",
+  "deleteDataConfirmBody": "Everything on this device will be erased and the app will return to its first-launch state.",
+  "deleteDataBusy": "Finish or discard the current activity first.",
+  "deleteDataFailed": "Could not delete. Nothing was changed. Please try again."
 }

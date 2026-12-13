@@ -62,6 +62,12 @@ class SettingsScreen extends ConsumerWidget {
             onTap: () => context.push('/settings/units'),
           ),
           ListTile(
+            leading: const Icon(Icons.person_outline),
+            title: Text(l10n.settingsPersonal),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/settings/personal'),
+          ),
+          ListTile(
             leading: const Icon(Icons.brightness_6_outlined),
             title: Text(l10n.settingsTheme),
             subtitle: Text(themeName),
@@ -73,6 +79,12 @@ class SettingsScreen extends ConsumerWidget {
             title: Text(l10n.settingsPrivacy),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => context.push('/settings/privacy'),
+          ),
+          ListTile(
+            leading: const Icon(Icons.delete_outline),
+            title: Text(l10n.settingsDeleteData),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => context.push('/settings/delete-data'),
           ),
           ListTile(
             leading: const Icon(Icons.slideshow),

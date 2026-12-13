@@ -383,11 +383,71 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get privacyNoAnalytics =>
-      'Esta versão não envia dados de análise, localização ou saúde para lugar nenhum.';
+      'Esta versão não tem análise de dados e não envia suas atividades, percursos nem informações pessoais. Se o mapa do Google estiver ativado, ele carrega os blocos do mapa do Google.';
 
   @override
   String get privacyMoreLater =>
       'Mais opções de privacidade serão adicionadas em uma versão futura.';
+
+  @override
+  String get settingsPersonal => 'Informações pessoais';
+
+  @override
+  String get personalIntro =>
+      'Opcional. Usado apenas para estimar valores no futuro e mantido neste dispositivo. Você pode pular e adicionar quando quiser.';
+
+  @override
+  String get personalWeight => 'Peso';
+
+  @override
+  String get personalHeight => 'Altura';
+
+  @override
+  String get personalFeet => 'Pés';
+
+  @override
+  String get personalInches => 'Polegadas';
+
+  @override
+  String personalRangeHint(String min, String max, String unit) {
+    return 'Permitido: $min–$max $unit';
+  }
+
+  @override
+  String get personalOutOfRange =>
+      'Este valor está fora do intervalo permitido.';
+
+  @override
+  String get personalHeightUnusual =>
+      'Esta altura é incomum. Confira; você ainda pode salvar.';
+
+  @override
+  String get personalSaved => 'Salvo';
+
+  @override
+  String get settingsDeleteData => 'Excluir todos os meus dados';
+
+  @override
+  String get deleteDataIntro =>
+      'Isso remove permanentemente todas as atividades e percursos salvos, suas informações pessoais e suas configurações deste dispositivo. Não pode ser desfeito.';
+
+  @override
+  String get deleteDataButton => 'Excluir tudo';
+
+  @override
+  String get deleteDataConfirmTitle => 'Excluir todos os dados?';
+
+  @override
+  String get deleteDataConfirmBody =>
+      'Tudo neste dispositivo será apagado e o app voltará ao estado inicial.';
+
+  @override
+  String get deleteDataBusy =>
+      'Conclua ou descarte primeiro a atividade atual.';
+
+  @override
+  String get deleteDataFailed =>
+      'Não foi possível excluir. Nada foi alterado. Tente novamente.';
 }
 
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).

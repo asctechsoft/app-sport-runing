@@ -368,10 +368,64 @@ class AppLocalizationsZh extends AppLocalizations {
   String get privacyPrivateDefault => '活动默认为私密。不会分享任何内容。';
 
   @override
-  String get privacyNoAnalytics => '此版本不会向任何地方发送分析、位置或健康数据。';
+  String get privacyNoAnalytics =>
+      '此版本没有分析功能，也不会上传你的活动、路线或个人信息。如果开启 Google 地图，将从 Google 加载地图图块。';
 
   @override
   String get privacyMoreLater => '更多隐私选项将在后续版本中添加。';
+
+  @override
+  String get settingsPersonal => '个人信息';
+
+  @override
+  String get personalIntro => '可选。仅用于日后估算数值，并保存在此设备上。你可以跳过，之后随时补充。';
+
+  @override
+  String get personalWeight => '体重';
+
+  @override
+  String get personalHeight => '身高';
+
+  @override
+  String get personalFeet => '英尺';
+
+  @override
+  String get personalInches => '英寸';
+
+  @override
+  String personalRangeHint(String min, String max, String unit) {
+    return '允许范围：$min–$max $unit';
+  }
+
+  @override
+  String get personalOutOfRange => '该数值超出允许范围。';
+
+  @override
+  String get personalHeightUnusual => '该身高不常见，请核对；你仍可保存。';
+
+  @override
+  String get personalSaved => '已保存';
+
+  @override
+  String get settingsDeleteData => '删除我的所有数据';
+
+  @override
+  String get deleteDataIntro => '这将从此设备上永久删除所有已保存的活动和路线、你的个人信息和设置，且无法撤销。';
+
+  @override
+  String get deleteDataButton => '全部删除';
+
+  @override
+  String get deleteDataConfirmTitle => '删除所有数据？';
+
+  @override
+  String get deleteDataConfirmBody => '此设备上的所有内容都将被清除，应用将恢复到首次启动状态。';
+
+  @override
+  String get deleteDataBusy => '请先结束或放弃当前活动。';
+
+  @override
+  String get deleteDataFailed => '无法删除，未做任何更改。请重试。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).

@@ -19,7 +19,7 @@ Flutter; Android First (iOS: Future Roadmap); Firebase Authentication; Cloud Fir
 | Điều hướng | `go_router` | auto_route | ADR-005 |
 | CSDL cục bộ | **Drift (SQLite)** + `drift_flutter` | Isar (bản gốc ngừng 2023), ObjectBox, Hive, Sembast, sqflite | ADR-006 |
 | Ghi nền Android | Dịch vụ foreground kiểu `location`; bắt đầu bằng `geolocator` (luồng vị trí kèm thông báo foreground) và **spike bắt buộc**; dự phòng dịch vụ gốc Kotlin | Chỉ plugin chạy trên engine Dart mà không kiểm chứng | ADR-008 |
-| Bản đồ | Lớp trừu tượng `MapView`; **Google Maps** (`google_maps_flutter`) cho GĐ1 (chờ PO xác nhận); dự phòng MapLibre | Mapbox; flutter_map + FMTC (GPL-3.0) | ADR-010 |
+| Bản đồ | Lớp trừu tượng `MapView`; **Google Maps** (`google_maps_flutter`) cho GĐ1 (PO cho dùng tạm 2026-12-13; điều khoản/SKU chưa xác minh; mặc định tắt, bật bằng `--dart-define=GOOGLE_MAPS=true` và khóa trong `android/local.properties`); dự phòng MapLibre | Mapbox; flutter_map + FMTC (GPL-3.0) | ADR-010 |
 | Đồng bộ | Outbox cục bộ, ID hoạt động sinh ở thiết bị (idempotent), last-writer-wins theo `rev`, tombstone | Dùng Firestore làm nguồn chính | ADR-011 |
 | Quyền Premium | Cloud Function xác minh với Google Play, ghi `entitlements/{uid}`; client chỉ đọc | Client tự khai | ADR-012 |
 | Dịch vụ Firebase | Theo giai đoạn (mục 4) | Tích hợp tất cả | ADR-013 |
@@ -107,7 +107,7 @@ Cột **Đề xuất**: thư viện dùng ở giai đoạn nào hoặc lý do lo
 
 | Gói | Phiên bản mới nhất | Ngày phát hành | Giấy phép | Publisher | Pub points | Tải 30 ngày | Vai trò | Nhận xét | Đề xuất |
 |---|---|---|---|---|---|---|---|---|---|
-| `google_maps_flutter` | 2.20.1 | 2026-12-03 | bsd-3-clause | flutter.dev | 150 | 1,312,060 | Google Maps | Publisher flutter.dev; BSD-3 | GĐ1 (đề xuất, chờ PO) |
+| `google_maps_flutter` | 2.20.1 | 2026-12-03 | bsd-3-clause | flutter.dev | 150 | 1,312,060 | Google Maps | Publisher flutter.dev; BSD-3 | GĐ1 (PO duyệt dùng tạm 2026-12-13) |
 | `maplibre_gl` | 0.28.1 | 2026-11-24 | bsd-3-clause | maplibre.org | 160 | 201,640 | MapLibre GL (Flutter) | BSD-3; publisher maplibre.org | Phương án thay thế |
 | `maplibre` | 0.4.1 | 2026-12-02 | bsd-3-clause | maplibre.org | 160 | 33,608 | MapLibre (gói mới) | Phiên bản 0.4.x: chưa ổn định | Theo dõi |
 | `mapbox_maps_flutter` | 3.37.0 | 2026-12-10 | bsd-3-clause, mit | mapbox.com | 160 | 168,388 | Mapbox | BSD-3/MIT gói; dịch vụ tính phí theo MAU | Không chọn |

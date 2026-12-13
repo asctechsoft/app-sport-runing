@@ -221,4 +221,26 @@ void main() {
       expect((await r.points('m')).length, 2);
     },
   );
+
+  test('deleteAllUserData removes activities, points and settings', () async {
+    await repo.save(rec('a1'), [
+      TrackPoint(
+        seq: 0,
+        sample: LocationSample(
+          tsUtc: DateTime.utc(2026, 1, 1),
+          monoMs: 0,
+          lat: 10,
+          lon: 106,
+          horizontalAccuracyM: 5,
+        ),
+        segmentId: 0,
+        flags: PointFlags.none,
+      ),
+    ]);
+    await db.writeSetting('profile_weight_kg', '70');
+    await db.deleteAllUserData();
+    expect(await repo.count(), 0);
+    expect(await repo.points('a1'), isEmpty);
+    expect(await db.readSetting('profile_weight_kg'), isNull);
+  });
 }

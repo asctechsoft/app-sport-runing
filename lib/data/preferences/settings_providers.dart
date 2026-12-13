@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/logging/logger_provider.dart';
+import '../../core/model/personal_info.dart';
 import '../../core/units/unit_preferences.dart';
 import '../local/app_database.dart';
 import 'settings_repository.dart';
@@ -13,6 +14,9 @@ final settingsRepositoryProvider = Provider<SettingsRepository>(
 /// Base for preference notifiers: set the new state, persist it, and on failure
 /// restore the previous state and log (no silent divergence between UI and storage).
 abstract class PersistedNotifier<T> extends Notifier<T> {
+  /// Sets the in-memory value without writing (used after all stored data was deleted).
+  void resetInMemory(T value) => state = value;
+
   Future<void> update(
     T value,
     Future<void> Function(SettingsRepository) save,
@@ -97,3 +101,8 @@ final onboardingCompletedProvider =
     NotifierProvider<OnboardingCompletedNotifier, bool>(
       OnboardingCompletedNotifier.new,
     );
+
+/// Personal info read from the local database; invalidate after saving.
+final personalInfoProvider = FutureProvider<PersonalInfo>(
+  (ref) => ref.watch(settingsRepositoryProvider).readPersonalInfo(),
+);

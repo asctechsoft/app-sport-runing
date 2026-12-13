@@ -661,11 +661,11 @@ Trạng thái do agent báo, chưa phải duyệt của PO. Kiểm chứng thi�
 | B2-T02 | Partial | Trình phát 3 video + dự phòng đã làm; chờ PO chép 3 tệp video vào `assets/videos/` |
 | B2-T03, T05 | Completed | |
 | B2-T04 | Partial | Quyền vị trí khi dùng ứng dụng; thông báo chưa xin; quyền nền chờ Spike |
-| B2-T06 | Blocked | Chờ PO duyệt RE-20 (đề xuất gộp đã gửi trong báo cáo) |
-| B2-T07 | Partial | Có khung "Quyền riêng tư" nêu sự thật của bản này; mô hình đồng ý, xóa dữ liệu, analytics chờ PO |
+| B2-T06 | Completed (chờ Gate) | PO duyệt RE-20 ngày 2026-12-13: cân nặng 20–300 kg, chiều cao 100–250 cm (cảnh báo ngoài 120–220), tùy chọn, bỏ năm sinh/giới tính; chưa có ảnh thiết kế SCR-31 |
+| B2-T07 | Partial | Có khung "Quyền riêng tư" + xóa toàn bộ dữ liệu (OD-13, PO duyệt 2026-12-13, xác nhận 2 bước, không xóa khi đang có phiên). Mô hình đồng ý/analytics chưa làm (GĐ3) |
 | B3-T01, T02, T03, T05 | Completed | Không calo; chưa có `session_log` (chờ S-06) |
 | B3-T04 | Partial | Có màn chọn loại + quyền + đếm ngược 3-2-1 (hủy được); chưa có chỉ báo "GPS đã định vị" (cần GPS thật, chờ B3-T09) |
-| B3-T06 | Partial | Trừu tượng + bản đồ lược đồ ngoại tuyến; Google Maps chờ PO |
+| B3-T06 | Partial | Trừu tượng + bản đồ ngoại tuyến mặc định; Google Maps đã cài sau MapView (PO duyệt dùng tạm 2026-12-13, bật bằng dart-define + khóa trong local.properties); chưa kiểm chứng trên thiết bị, điều khoản/SKU chưa xác minh |
 | B3-T09, T10, T12 | Blocked | Chờ S-01/S-02/S-06 PASS thật |
 | B3-T11, T13, T14 | Not Started | Calo/Indoor/Auto Pause chờ quyết định hoặc spike |
 | B4-T01…T04 | Completed | Lưu, danh sách, chi tiết, sửa/xóa |

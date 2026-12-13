@@ -229,7 +229,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.textContaining('stored on this device only'), findsOneWidget);
       expect(find.textContaining('private by default'), findsOneWidget);
-      expect(find.textContaining('does not send analytics'), findsOneWidget);
+      expect(find.textContaining('has no analytics'), findsOneWidget);
       expect(find.textContaining('complian'), findsNothing);
       expect(find.textContaining('GDPR'), findsNothing);
     });

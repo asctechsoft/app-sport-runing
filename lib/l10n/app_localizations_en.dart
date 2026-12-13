@@ -381,9 +381,67 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyNoAnalytics =>
-      'This version does not send analytics, location or health data anywhere.';
+      'This version has no analytics and does not upload your activities, routes or personal information. If the Google map is turned on, it loads map tiles from Google.';
 
   @override
   String get privacyMoreLater =>
       'More privacy options will be added in a later version.';
+
+  @override
+  String get settingsPersonal => 'Personal information';
+
+  @override
+  String get personalIntro =>
+      'Optional. Used only to estimate values later and kept on this device. You can skip it and add it any time.';
+
+  @override
+  String get personalWeight => 'Weight';
+
+  @override
+  String get personalHeight => 'Height';
+
+  @override
+  String get personalFeet => 'Feet';
+
+  @override
+  String get personalInches => 'Inches';
+
+  @override
+  String personalRangeHint(String min, String max, String unit) {
+    return 'Allowed: $min–$max $unit';
+  }
+
+  @override
+  String get personalOutOfRange => 'This value is outside the allowed range.';
+
+  @override
+  String get personalHeightUnusual =>
+      'This height is unusual. Please check it; you can still save.';
+
+  @override
+  String get personalSaved => 'Saved';
+
+  @override
+  String get settingsDeleteData => 'Delete all my data';
+
+  @override
+  String get deleteDataIntro =>
+      'This permanently removes every saved activity and route, your personal information and your settings from this device. It cannot be undone.';
+
+  @override
+  String get deleteDataButton => 'Delete everything';
+
+  @override
+  String get deleteDataConfirmTitle => 'Delete all data?';
+
+  @override
+  String get deleteDataConfirmBody =>
+      'Everything on this device will be erased and the app will return to its first-launch state.';
+
+  @override
+  String get deleteDataBusy => 'Finish or discard the current activity first.';
+
+  @override
+  String get deleteDataFailed =>
+      'Could not delete. Nothing was changed. Please try again.';
 }

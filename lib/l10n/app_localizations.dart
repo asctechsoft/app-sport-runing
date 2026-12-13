@@ -813,7 +813,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyNoAnalytics.
   ///
   /// In en, this message translates to:
-  /// **'This version does not send analytics, location or health data anywhere.'**
+  /// **'This version has no analytics and does not upload your activities, routes or personal information. If the Google map is turned on, it loads map tiles from Google.'**
   String get privacyNoAnalytics;
 
   /// No description provided for @privacyMoreLater.
@@ -821,6 +821,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More privacy options will be added in a later version.'**
   String get privacyMoreLater;
+
+  /// No description provided for @settingsPersonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal information'**
+  String get settingsPersonal;
+
+  /// No description provided for @personalIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Used only to estimate values later and kept on this device. You can skip it and add it any time.'**
+  String get personalIntro;
+
+  /// No description provided for @personalWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight'**
+  String get personalWeight;
+
+  /// No description provided for @personalHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get personalHeight;
+
+  /// No description provided for @personalFeet.
+  ///
+  /// In en, this message translates to:
+  /// **'Feet'**
+  String get personalFeet;
+
+  /// No description provided for @personalInches.
+  ///
+  /// In en, this message translates to:
+  /// **'Inches'**
+  String get personalInches;
+
+  /// No description provided for @personalRangeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed: {min}–{max} {unit}'**
+  String personalRangeHint(String min, String max, String unit);
+
+  /// No description provided for @personalOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'This value is outside the allowed range.'**
+  String get personalOutOfRange;
+
+  /// No description provided for @personalHeightUnusual.
+  ///
+  /// In en, this message translates to:
+  /// **'This height is unusual. Please check it; you can still save.'**
+  String get personalHeightUnusual;
+
+  /// No description provided for @personalSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get personalSaved;
+
+  /// No description provided for @settingsDeleteData.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all my data'**
+  String get settingsDeleteData;
+
+  /// No description provided for @deleteDataIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently removes every saved activity and route, your personal information and your settings from this device. It cannot be undone.'**
+  String get deleteDataIntro;
+
+  /// No description provided for @deleteDataButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete everything'**
+  String get deleteDataButton;
+
+  /// No description provided for @deleteDataConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all data?'**
+  String get deleteDataConfirmTitle;
+
+  /// No description provided for @deleteDataConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything on this device will be erased and the app will return to its first-launch state.'**
+  String get deleteDataConfirmBody;
+
+  /// No description provided for @deleteDataBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish or discard the current activity first.'**
+  String get deleteDataBusy;
+
+  /// No description provided for @deleteDataFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not delete. Nothing was changed. Please try again.'**
+  String get deleteDataFailed;
 }
 
 class _AppLocalizationsDelegate

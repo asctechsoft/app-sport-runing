@@ -71,10 +71,23 @@ void main() {
     for (final p in [
       'firebase_',
       'cloud_firestore',
-      'google_maps_flutter',
+      // google_maps_flutter was allowed by the PO on 2026-12-13 (temporary, behind MapView).
       'geolocator',
     ]) {
       expect(pubspec.contains(p), isFalse, reason: p);
     }
+  });
+
+  test('only lib/shared/map imports the Google Maps package (ADR-010)', () {
+    final offenders = <String>[];
+    for (final f in Directory('lib').listSync(recursive: true)) {
+      if (f is! File || !f.path.endsWith('.dart')) continue;
+      final path = f.path.replaceAll('\\', '/');
+      if (path.startsWith('lib/shared/map/')) continue;
+      if (f.readAsStringSync().contains('package:google_maps_flutter')) {
+        offenders.add(path);
+      }
+    }
+    expect(offenders, isEmpty);
   });
 }

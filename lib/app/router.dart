@@ -6,6 +6,8 @@ import '../features/history/presentation/history_screen.dart';
 import '../features/home/presentation/home_screen.dart';
 import '../features/onboarding/presentation/onboarding_screen.dart';
 import '../features/settings/presentation/language_screen.dart';
+import '../features/settings/presentation/delete_data_screen.dart';
+import '../features/settings/presentation/personal_info_screen.dart';
 import '../features/settings/presentation/privacy_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/settings/presentation/theme_screen.dart';
@@ -86,6 +88,14 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'units',
                     builder: (context, state) => const UnitsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'delete-data',
+                    builder: (context, state) => const DeleteDataScreen(),
+                  ),
+                  GoRoute(
+                    path: 'personal',
+                    builder: (context, state) => const PersonalInfoScreen(),
                   ),
                   GoRoute(
                     path: 'privacy',

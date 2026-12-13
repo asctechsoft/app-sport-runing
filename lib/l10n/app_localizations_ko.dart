@@ -370,8 +370,65 @@ class AppLocalizationsKo extends AppLocalizations {
   String get privacyPrivateDefault => '활동은 기본적으로 비공개입니다. 공유되는 것은 없습니다.';
 
   @override
-  String get privacyNoAnalytics => '이 버전은 분석, 위치, 건강 데이터를 어디로도 전송하지 않습니다.';
+  String get privacyNoAnalytics =>
+      '이 버전에는 분석 기능이 없으며 활동, 경로, 개인 정보를 업로드하지 않습니다. Google 지도를 켜면 Google에서 지도 타일을 불러옵니다.';
 
   @override
   String get privacyMoreLater => '추가 개인정보 옵션은 이후 버전에서 제공됩니다.';
+
+  @override
+  String get settingsPersonal => '개인 정보';
+
+  @override
+  String get personalIntro =>
+      '선택 사항입니다. 나중에 추정값을 계산할 때만 사용하며 이 기기에 저장됩니다. 건너뛰고 언제든 추가할 수 있습니다.';
+
+  @override
+  String get personalWeight => '체중';
+
+  @override
+  String get personalHeight => '키';
+
+  @override
+  String get personalFeet => '피트';
+
+  @override
+  String get personalInches => '인치';
+
+  @override
+  String personalRangeHint(String min, String max, String unit) {
+    return '허용 범위: $min–$max $unit';
+  }
+
+  @override
+  String get personalOutOfRange => '이 값은 허용 범위를 벗어났습니다.';
+
+  @override
+  String get personalHeightUnusual =>
+      '이 키는 일반적이지 않습니다. 확인해 주세요. 그래도 저장할 수 있습니다.';
+
+  @override
+  String get personalSaved => '저장됨';
+
+  @override
+  String get settingsDeleteData => '내 데이터 모두 삭제';
+
+  @override
+  String get deleteDataIntro =>
+      '저장된 모든 활동과 경로, 개인 정보, 설정이 이 기기에서 영구적으로 삭제됩니다. 되돌릴 수 없습니다.';
+
+  @override
+  String get deleteDataButton => '모두 삭제';
+
+  @override
+  String get deleteDataConfirmTitle => '모든 데이터를 삭제할까요?';
+
+  @override
+  String get deleteDataConfirmBody => '이 기기의 모든 항목이 지워지고 앱이 처음 실행한 상태로 돌아갑니다.';
+
+  @override
+  String get deleteDataBusy => '먼저 현재 활동을 종료하거나 삭제하세요.';
+
+  @override
+  String get deleteDataFailed => '삭제할 수 없습니다. 변경된 내용은 없습니다. 다시 시도해 주세요.';
 }

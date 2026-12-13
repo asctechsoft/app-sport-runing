@@ -131,6 +131,16 @@ class AppDatabase extends _$AppDatabase {
     );
   }
 
+  /// Removes everything the user created: activities and their points, personal info and all
+  /// preferences (FR-XM01-06). One transaction, so a failure leaves the data untouched.
+  Future<void> deleteAllUserData() {
+    return transaction(() async {
+      await delete(trackPoints).go();
+      await delete(activities).go();
+      await delete(appSettings).go();
+    });
+  }
+
   Future<void> deleteSetting(String key) {
     return (delete(appSettings)..where((t) => t.key.equals(key))).go();
   }

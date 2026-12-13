@@ -1,3 +1,13 @@
+import java.util.Properties
+
+// Google Maps key: read at build time from android/local.properties (git-ignored) as
+// MAPS_API_KEY=... . Never commit a key. Empty when absent; the app then keeps its offline map.
+val mapsApiKey: String = Properties().let { props ->
+    val f = rootProject.file("local.properties")
+    if (f.exists()) f.inputStream().use { props.load(it) }
+    props.getProperty("MAPS_API_KEY", "")
+}
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -26,6 +36,7 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        manifestPlaceholders["mapsApiKey"] = mapsApiKey
     }
 
     buildTypes {
