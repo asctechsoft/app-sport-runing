@@ -57,6 +57,8 @@ class ActivityStats {
   });
 
   final int count;
-  final double totalDistanceM;
+
+  /// Null when no activity in range has a measured distance (shown as `--`, never 0).
+  final double? totalDistanceM;
   final int totalMovingTimeMs;
 }

@@ -111,5 +111,6 @@
   "homeRecentOpen": "Xem chi tiết",
   "mapSimulatedLabel": "Xem trước lộ trình (ngoại tuyến)",
   "noRoutePoints": "Không có lộ trình được ghi",
-  "onboardingVideoFallback": "Không phát được video"
+  "onboardingVideoFallback": "Không phát được video",
+  "countdownGetReady": "Chuẩn bị"
 }

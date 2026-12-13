@@ -785,6 +785,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Video unavailable'**
   String get onboardingVideoFallback;
+
+  /// No description provided for @countdownGetReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Get ready'**
+  String get countdownGetReady;
 }
 
 class _AppLocalizationsDelegate

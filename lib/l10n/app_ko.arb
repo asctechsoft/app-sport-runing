@@ -112,5 +112,6 @@
   "homeRecentOpen": "상세 보기",
   "mapSimulatedLabel": "경로 미리보기(오프라인)",
   "noRoutePoints": "기록된 경로 없음",
-  "onboardingVideoFallback": "동영상을 재생할 수 없습니다"
+  "onboardingVideoFallback": "동영상을 재생할 수 없습니다",
+  "countdownGetReady": "준비하세요"
 }

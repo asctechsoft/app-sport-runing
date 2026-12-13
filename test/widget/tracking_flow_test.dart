@@ -113,6 +113,48 @@ void main() {
       ProviderScope.containerOf(tester.element(find.byType(MaterialApp)))
           .read(trackingControllerProvider.notifier);
 
+  group('countdown (FR-M03-06, AC-19)', () {
+    testWidgets('shows 3-2-1 before recording starts', (tester) async {
+      await boot(tester, app());
+      await openRunTab(tester);
+      await tester.tap(find.text('Indoor'));
+      await tester.pump();
+      await tester.tap(find.widgetWithText(FilledButton, 'Start'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.text('Get ready'), findsOneWidget);
+      expect(find.text('3'), findsOneWidget);
+      expect(controller(tester).state.status, SessionStatus.ready);
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text('2'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text('1'), findsOneWidget);
+      expect(controller(tester).state.status, SessionStatus.ready);
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+      expect(find.text('Recording'), findsOneWidget);
+    });
+
+    testWidgets('cancel during the countdown records and stores nothing', (
+      tester,
+    ) async {
+      await boot(tester, app());
+      await openRunTab(tester);
+      await tester.tap(find.text('Indoor'));
+      await tester.pump();
+      await tester.tap(find.widgetWithText(FilledButton, 'Start'));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(find.text('Start an activity'), findsOneWidget);
+      expect(controller(tester).state.session, isNull);
+      await tester.pump(const Duration(seconds: 5));
+      expect(find.text('Recording'), findsNothing);
+      expect(await ActivityRepository(db).count(), 0);
+    });
+  });
+
   group('indoor activity, end to end', () {
     testWidgets('record, pause, finish, save and see it in Home and History', (
       tester,
@@ -122,6 +164,8 @@ void main() {
       await tester.tap(find.text('Indoor'));
       await tester.pump();
       await tester.tap(find.widgetWithText(FilledButton, 'Start'));
+      await tester.pump(); // build the countdown
+      await tester.pump(const Duration(seconds: 3)); // 3-2-1
       await tester.pumpAndSettle();
 
       expect(find.text('Recording'), findsOneWidget);
@@ -173,6 +217,8 @@ void main() {
         await tester.tap(find.text('Indoor'));
         await tester.pump();
         await tester.tap(find.widgetWithText(FilledButton, 'Start'));
+        await tester.pump(); // build the countdown
+        await tester.pump(const Duration(seconds: 3)); // 3-2-1
         await tester.pumpAndSettle();
         clock.advance(const Duration(seconds: 20));
         await tester.tap(find.text('Finish'));
@@ -193,6 +239,8 @@ void main() {
       await tester.tap(find.text('Indoor'));
       await tester.pump();
       await tester.tap(find.widgetWithText(FilledButton, 'Start'));
+      await tester.pump(); // build the countdown
+      await tester.pump(const Duration(seconds: 3)); // 3-2-1
       await tester.pumpAndSettle();
       await tester.tap(find.text('Discard'));
       await tester.pumpAndSettle();
@@ -340,6 +388,8 @@ void main() {
       await openRunTab(tester);
       expect(find.textContaining('SIMULATED DATA'), findsOneWidget);
       await tester.tap(find.widgetWithText(FilledButton, 'Start'));
+      await tester.pump(); // build the countdown
+      await tester.pump(const Duration(seconds: 3)); // 3-2-1
       await tester.pumpAndSettle();
       expect(find.textContaining('SIMULATED DATA'), findsOneWidget);
       clock.advance(const Duration(minutes: 2));

@@ -112,5 +112,6 @@
   "homeRecentOpen": "Details ansehen",
   "mapSimulatedLabel": "Routenvorschau (offline)",
   "noRoutePoints": "Keine Route aufgezeichnet",
-  "onboardingVideoFallback": "Video nicht verfügbar"
+  "onboardingVideoFallback": "Video nicht verfügbar",
+  "countdownGetReady": "Mach dich bereit"
 }

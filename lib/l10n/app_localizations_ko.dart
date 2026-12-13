@@ -356,4 +356,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onboardingVideoFallback => '동영상을 재생할 수 없습니다';
+
+  @override
+  String get countdownGetReady => '준비하세요';
 }

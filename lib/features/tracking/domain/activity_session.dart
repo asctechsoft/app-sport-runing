@@ -156,10 +156,13 @@ class ActivitySession {
     if (flags == PointFlags.none && last != null) {
       final dtMs = s.monoMs - last.monoMs;
       final d = haversineMeters(last.lat, last.lon, s.lat, s.lon);
-      if (dtMs > config.gapThresholdMs) {
+      if (dtMs <= 0) {
+        // Duplicate or out-of-order reading: its speed cannot be checked, so it is not trusted.
+        flags |= PointFlags.rejected;
+      } else if (dtMs > config.gapThresholdMs) {
         _segmentId++;
         flags |= PointFlags.gapStart;
-      } else if (dtMs > 0 && d / (dtMs / 1000) > config.maxPlausibleSpeedMps) {
+      } else if (d / (dtMs / 1000) > config.maxPlausibleSpeedMps) {
         flags |= PointFlags.rejected;
       } else {
         _distanceM += d;
@@ -208,8 +211,8 @@ class ActivitySession {
 
   /// True when the finished session is too short to be meaningful: under 60 s, or outdoor under
   /// 100 m. The user is warned but can still save (BR-AL warning rule, FR-M03-15).
-  bool isShort(int nowMono) {
-    final m = metrics(nowMono);
+  bool isShort([int? nowMono]) {
+    final m = metrics(nowMono ?? _endMono ?? _startMono ?? 0);
     if (m.totalMs < config.shortDurationMs) return true;
     if (usesGps) {
       return (m.distanceM ?? 0) < config.shortOutdoorDistanceM;

@@ -155,9 +155,23 @@ void main() {
     },
   );
 
-  test('stats on empty database are zero', () async {
+  test('stats of an indoor-only range has no distance (null, not 0)', () async {
+    await repo.save(
+      rec('i1', start: DateTime.utc(2026, 2, 1), distanceM: null),
+      const [],
+    );
+    await repo.save(
+      rec('i2', start: DateTime.utc(2026, 2, 2), distanceM: null),
+      const [],
+    );
     final s = await repo.stats();
-    expect((s.count, s.totalDistanceM, s.totalMovingTimeMs), (0, 0, 0));
+    expect(s.count, 2);
+    expect(s.totalDistanceM, isNull);
+  });
+
+  test('stats on empty database: no distance is null, not zero', () async {
+    final s = await repo.stats();
+    expect((s.count, s.totalDistanceM, s.totalMovingTimeMs), (0, null, 0));
   });
 
   test('writes 20,000 points and reads them back (S-09 sized data)', () async {

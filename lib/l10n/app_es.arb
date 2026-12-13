@@ -112,5 +112,6 @@
   "homeRecentOpen": "Ver detalles",
   "mapSimulatedLabel": "Vista previa de la ruta (sin conexión)",
   "noRoutePoints": "No se registró ninguna ruta",
-  "onboardingVideoFallback": "Vídeo no disponible"
+  "onboardingVideoFallback": "Vídeo no disponible",
+  "countdownGetReady": "Prepárate"
 }

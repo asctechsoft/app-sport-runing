@@ -10,6 +10,7 @@ import '../features/settings/presentation/settings_screen.dart';
 import '../features/settings/presentation/theme_screen.dart';
 import '../features/settings/presentation/units_screen.dart';
 import '../features/splash/presentation/splash_screen.dart';
+import '../features/tracking/presentation/countdown_screen.dart';
 import '../features/tracking/presentation/live_tracking_screen.dart';
 import '../features/tracking/presentation/result_screen.dart';
 import '../features/tracking/presentation/run_setup_screen.dart';
@@ -29,6 +30,10 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/tracking',
         builder: (context, state) => const LiveTrackingScreen(),
         routes: [
+          GoRoute(
+            path: 'countdown',
+            builder: (context, state) => const CountdownScreen(),
+          ),
           GoRoute(
             path: 'result',
             builder: (context, state) => const ResultScreen(),

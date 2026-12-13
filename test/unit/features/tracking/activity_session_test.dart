@@ -242,6 +242,61 @@ void main() {
       expect(s.metrics(2000).distanceM, isNull);
     });
 
+    test('a duplicate or out-of-order timestamp is rejected, not counted', () {
+      final s = outdoor()..start(nowUtc: _now, monoMs: 0);
+      final r = northRoute(count: 3);
+      s.addSample(r[0]);
+      s.addSample(r[1]); // 4000 ms
+      final repeat = LocationSample(
+        tsUtc: r[1].tsUtc,
+        monoMs: r[1].monoMs, // same instant, different place
+        lat: r[2].lat,
+        lon: r[2].lon,
+        horizontalAccuracyM: 5,
+      );
+      expect(s.addSample(repeat)!.isRejected, isTrue);
+      expect(s.metrics(5000).distanceM, closeTo(metersPerStep, 0.05));
+    });
+
+    test(
+      'a bad first fix recovers after the gap threshold as a new segment',
+      () {
+        final s = outdoor()..start(nowUtc: _now, monoMs: 0);
+        // First accepted fix is 5.5 km off; real positions follow.
+        s.addSample(
+          LocationSample(
+            tsUtc: _now,
+            monoMs: 0,
+            lat: 10.05,
+            lon: 106,
+            horizontalAccuracyM: 5,
+          ),
+        );
+        final real = northRoute(count: 4, everyMs: 4000, startMono: 4000);
+        expect(s.addSample(real[0])!.isRejected, isTrue); // 5.5 km in 4 s
+        expect(s.addSample(real[1])!.isRejected, isTrue); // 8 s since anchor
+        final third = s.addSample(
+          real[2],
+        )!; // 12 s since anchor: gap, new segment
+        expect(third.isRejected, isFalse);
+        expect(third.startsAfterGap, isTrue);
+        s.addSample(real[3]);
+        expect(s.metrics(20000).distanceM, closeTo(metersPerStep, 0.05));
+      },
+    );
+
+    test(
+      'isShort() without an argument uses the stop time of a finished session',
+      () {
+        final s = indoor()..start(nowUtc: _now, monoMs: 1000);
+        s.stop(nowUtc: _now, monoMs: 1000 + 59999);
+        expect(s.isShort(), isTrue);
+        final t = indoor()..start(nowUtc: _now, monoMs: 1000);
+        t.stop(nowUtc: _now, monoMs: 1000 + 60000);
+        expect(t.isShort(), isFalse);
+      },
+    );
+
     test(
       'GPS loss keeps time, marks a gap, and does not interpolate (spec rule)',
       () {

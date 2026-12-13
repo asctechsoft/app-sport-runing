@@ -354,4 +354,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get onboardingVideoFallback => '動画を再生できません';
+
+  @override
+  String get countdownGetReady => '準備して';
 }

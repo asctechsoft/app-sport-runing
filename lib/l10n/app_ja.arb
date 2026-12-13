@@ -112,5 +112,6 @@
   "homeRecentOpen": "詳細を見る",
   "mapSimulatedLabel": "ルートのプレビュー（オフライン）",
   "noRoutePoints": "ルートは記録されていません",
-  "onboardingVideoFallback": "動画を再生できません"
+  "onboardingVideoFallback": "動画を再生できません",
+  "countdownGetReady": "準備して"
 }

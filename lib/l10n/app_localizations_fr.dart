@@ -368,4 +368,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get onboardingVideoFallback => 'Vidéo indisponible';
+
+  @override
+  String get countdownGetReady => 'Préparez-vous';
 }

@@ -663,7 +663,7 @@ Trạng thái do agent báo, chưa phải duyệt của PO. Kiểm chứng thi�
 | B2-T04 | Partial | Quyền vị trí khi dùng ứng dụng; thông báo chưa xin; quyền nền chờ Spike |
 | B2-T06, T07 | Blocked | Chờ quyết định PO (RE-20, mô hình đồng ý) |
 | B3-T01, T02, T03, T05 | Completed | Không calo; chưa có `session_log` (chờ S-06) |
-| B3-T04 | Partial | Có màn chọn loại + quyền; chưa có đếm ngược |
+| B3-T04 | Partial | Có màn chọn loại + quyền + đếm ngược 3-2-1 (hủy được); chưa có chỉ báo "GPS đã định vị" (cần GPS thật, chờ B3-T09) |
 | B3-T06 | Partial | Trừu tượng + bản đồ lược đồ ngoại tuyến; Google Maps chờ PO |
 | B3-T09, T10, T12 | Blocked | Chờ S-01/S-02/S-06 PASS thật |
 | B3-T11, T13, T14 | Not Started | Calo/Indoor/Auto Pause chờ quyết định hoặc spike |

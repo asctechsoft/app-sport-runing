@@ -112,5 +112,6 @@
   "homeRecentOpen": "查看详情",
   "mapSimulatedLabel": "路线预览（离线）",
   "noRoutePoints": "没有记录路线",
-  "onboardingVideoFallback": "视频不可用"
+  "onboardingVideoFallback": "视频不可用",
+  "countdownGetReady": "准备"
 }

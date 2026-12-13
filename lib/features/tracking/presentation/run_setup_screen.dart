@@ -51,11 +51,11 @@ class _RunSetupScreenState extends ConsumerState<RunSetupScreen>
     if (mounted) setState(() => _availability = availability);
   }
 
-  Future<void> _start() async {
+  void _start() {
     final c = ref.read(trackingControllerProvider.notifier);
+    if (c.hasOpenSession) return; // a second tap while navigating
     c.prepare(_type, _env);
-    await c.startRecording();
-    if (mounted) context.go('/tracking');
+    context.go('/tracking/countdown');
   }
 
   @override

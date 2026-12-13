@@ -64,7 +64,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     }
 
     final finished = state.status == SessionStatus.completed;
-    final short = session.isShort(m.totalMs);
+    final short = session.isShort();
     final prefersPace = session.type.prefersPace;
 
     return PopScope(

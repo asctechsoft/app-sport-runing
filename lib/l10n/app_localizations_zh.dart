@@ -354,6 +354,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onboardingVideoFallback => '视频不可用';
+
+  @override
+  String get countdownGetReady => '准备';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hans`).

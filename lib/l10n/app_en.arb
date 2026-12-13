@@ -129,5 +129,6 @@
   "homeRecentOpen": "View details",
   "mapSimulatedLabel": "Route preview (offline)",
   "noRoutePoints": "No route recorded",
-  "onboardingVideoFallback": "Video unavailable"
+  "onboardingVideoFallback": "Video unavailable",
+  "countdownGetReady": "Get ready"
 }

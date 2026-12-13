@@ -150,10 +150,11 @@ class ActivityRepository {
       return c;
     });
     final rows = await q.get();
-    var dist = 0.0;
+    double? dist;
     var moving = 0;
     for (final r in rows) {
-      dist += r.distanceM ?? 0;
+      final d = r.distanceM;
+      if (d != null) dist = (dist ?? 0) + d;
       moving += r.movingTimeMs;
     }
     return ActivityStats(

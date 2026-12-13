@@ -112,5 +112,6 @@
   "homeRecentOpen": "Voir les détails",
   "mapSimulatedLabel": "Aperçu du parcours (hors ligne)",
   "noRoutePoints": "Aucun parcours enregistré",
-  "onboardingVideoFallback": "Vidéo indisponible"
+  "onboardingVideoFallback": "Vidéo indisponible",
+  "countdownGetReady": "Préparez-vous"
 }

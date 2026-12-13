@@ -365,4 +365,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get onboardingVideoFallback => 'Không phát được video';
+
+  @override
+  String get countdownGetReady => 'Chuẩn bị';
 }
